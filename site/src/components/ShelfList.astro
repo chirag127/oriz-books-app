@@ -25,7 +25,8 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
       for (const b of mine) {
         const li = document.createElement('li');
         const src = coverUrl(b);
-        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; img.loading = 'lazy'; img.onerror = () => img.remove(); li.append(img); }
+        const fallback = () => { const d = document.createElement('div'); d.className = 'cover-fallback'; d.setAttribute('aria-hidden', 'true'); d.textContent = b.title; return d; };
+        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; img.loading = 'lazy'; img.onerror = () => img.replaceWith(fallback()); li.append(img); } else li.append(fallback());
         const t = document.createElement('p'); t.className = 'mt-1 font-medium'; t.textContent = b.title; li.append(t);
         const a = document.createElement('p'); a.className = 'text-sm text-muted-foreground'; a.textContent = b.authors; li.append(a);
         if (b.shelf === 'reading' && b.percent != null) { const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = `${Math.round(b.percent)}% read`; li.append(p); }

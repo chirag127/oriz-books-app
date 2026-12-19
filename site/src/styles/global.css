@@ -1,8 +1,11 @@
 @import '@chirag127/oriz-design/globals.css';
 @source '../../node_modules/@chirag127/oriz-shell/src';
+@source '../../node_modules/@chirag127/oriz-shell/dist';
 
 html { font-size: 18px; }
 body { font-family: var(--font-sans); line-height: 1.6; }
 .book-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(8rem, calc(50% - .5rem)), 1fr)); }
 .book-grid img { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; border-radius: .5rem; background: var(--muted); }
 #reader-view { height: 80vh; border: 1px solid var(--border); border-radius: .5rem; overflow: auto; }
+.book-grid .cover-fallback { aspect-ratio: 2 / 3; width: 100%; border-radius: .5rem; border: 1px solid var(--border); background: var(--muted); color: var(--muted-foreground); display: grid; place-items: center; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 600; overflow: hidden; }
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
