@@ -13,7 +13,7 @@
   },
   "d1_databases": [
     // Owner: run `wrangler d1 create oriz-books` and paste the id here.
-    { "binding": "DB", "database_name": "oriz-books", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "oriz-books", "database_id": "96854961-551a-43fc-b9ee-3872149f1351", "migrations_dir": "migrations" }
   ],
   "vars": {
     "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
