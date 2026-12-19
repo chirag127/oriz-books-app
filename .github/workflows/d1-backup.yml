@@ -1,0 +1,43 @@
+name: D1 backup
+
+# Monthly D1 export, encrypted with age, uploaded to a Release in the private library repo.
+# Secrets: CLOUDFLARE_API_TOKEN (D1 read), CLOUDFLARE_ACCOUNT_ID, AGE_RECIPIENT (age public key),
+#          LIBRARY_TOKEN (fine-grained, Contents read and write on chirag127/oriz-books-library).
+on:
+  schedule:
+    - cron: '23 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check secrets
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then echo "CLOUDFLARE_API_TOKEN not set; skipping."; echo "SKIP=1" >> "$GITHUB_ENV"; fi
+      - uses: actions/setup-node@v7
+        if: env.SKIP != '1'
+        with:
+          node-version: '24'
+      - name: Export, encrypt, upload
+        if: env.SKIP != '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AGE_RECIPIENT: ${{ secrets.AGE_RECIPIENT }}
+          GH_TOKEN: ${{ secrets.LIBRARY_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq age
+          tag="d1-$(date -u +%Y-%m)"
+          npx -y wrangler@4.176.0 d1 export oriz-books --remote --output backup.sql
+          age -r "$AGE_RECIPIENT" -o "$tag.sql.age" backup.sql
+          rm backup.sql
+          gh release create "$tag" "$tag.sql.age" -R chirag127/oriz-books-library -t "$tag" -n "Encrypted D1 export" \
+            || gh release upload "$tag" "$tag.sql.age" -R chirag127/oriz-books-library --clobber

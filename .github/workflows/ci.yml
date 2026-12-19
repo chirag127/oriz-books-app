@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      # The kit is a sibling path in oriz-site; CI runs tests only, which need no kit.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npx -y vitest@5.1.2 run

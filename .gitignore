@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.wrangler/
+.dev.vars
+*.age
+backup*.sql
+site/public/vendor/

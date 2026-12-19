@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local dev. Never commit .dev.vars.
+HARDCOVER_TOKEN=
+GITHUB_TOKEN=
+# Local only: skip the Access check. Never set in production.
+DEV_SKIP_ACCESS=1

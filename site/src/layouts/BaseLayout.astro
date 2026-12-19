@@ -1,0 +1,22 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const nav = [
+  { label: 'Reading', href: '/reading/' },
+  { label: 'Want to read', href: '/want-to-read/' },
+  { label: 'Read', href: '/read/' },
+];
+---
+
+<Base title={title} description={description} siteName="ORIZ Books" siteUrl="https://books.oriz.in" noindex={noindex}>
+  <Header slot="header" name="ORIZ Books" homeHref="/" section="Books" nav={nav} />
+  <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
+    <slot />
+  </div>
+  <Footer slot="footer" name="ORIZ Books" blurb="What I am reading, and what is next." sectionTitle="Shelves" links={nav} more={[]} credit="Covers from Open Library." />
+</Base>

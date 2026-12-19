@@ -1,0 +1,8 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+.book-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.book-grid img { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; border-radius: .5rem; background: var(--muted); }
+#reader-view { height: 80vh; border: 1px solid var(--border); border-radius: .5rem; overflow: auto; }

@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-books",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-10",
+  // Static pages are served by the assets layer. Only /api runs Worker code.
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    // Owner: run `wrangler d1 create oriz-books` and paste the id here.
+    { "binding": "DB", "database_name": "oriz-books", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
+    "ACCESS_AUD": "",
+    "LIBRARY_REPO": "chirag127/oriz-books-library"
+  },
+  // Hardcover sync every 6 hours.
+  "triggers": { "crons": ["17 */6 * * *"] },
+  // Preview on workers.dev only. The owner attaches books.oriz.in.
+  "workers_dev": true
+}

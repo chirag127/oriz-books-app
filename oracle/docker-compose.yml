@@ -1,0 +1,18 @@
+# ORIZ Books sidecar on the Oracle VM. Not deployed by CI.
+# Both services bind to the Tailscale IP only. Set TS_IP in .env (tailscale ip -4).
+services:
+  webdav:
+    image: rclone/rclone:1.71
+    command: serve webdav /data --addr :8080 --user ${WEBDAV_USER} --pass ${WEBDAV_PASS}
+    volumes:
+      - ./library:/data
+    ports:
+      - "${TS_IP}:8080:8080"
+    restart: unless-stopped
+  kosync:
+    image: koreader/kosync:latest
+    volumes:
+      - ./kosync-data:/var/lib/redis
+    ports:
+      - "${TS_IP}:7200:7200"
+    restart: unless-stopped

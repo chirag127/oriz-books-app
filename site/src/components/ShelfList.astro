@@ -1,0 +1,36 @@
+---
+import { SHELF_LABELS, type Shelf } from '../lib/shelves';
+interface Props { shelf?: Shelf; limit?: number }
+const { shelf, limit = 0 } = Astro.props;
+const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
+---
+<section class="my-6" data-shelf-list data-shelf={shelf ?? ''} data-limit={limit}>
+  <h2 class="mb-3 text-xl font-semibold">{heading}</h2>
+  <p data-status class="text-muted-foreground">Loading books...</p>
+  <ul class="book-grid" data-books></ul>
+</section>
+<script>
+  import { coverUrl } from '../lib/openlibrary';
+  type Row = { id: number; title: string; authors: string; isbn13: string | null; cover_id: number | null; shelf: string; percent: number | null };
+  const lists = document.querySelectorAll<HTMLElement>('[data-shelf-list]');
+  let data: Promise<Row[]> | null = null;
+  const load = () => (data ??= fetch('/api/shelves').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => j.books as Row[]));
+  for (const el of lists) {
+    const status = el.querySelector<HTMLElement>('[data-status]')!;
+    const ul = el.querySelector<HTMLElement>('[data-books]')!;
+    load().then((rows) => {
+      let mine = el.dataset.shelf ? rows.filter((r) => r.shelf === el.dataset.shelf) : rows;
+      const lim = Number(el.dataset.limit); if (lim) mine = mine.slice(0, lim);
+      status.textContent = mine.length ? '' : 'No books on this shelf yet.';
+      for (const b of mine) {
+        const li = document.createElement('li');
+        const src = coverUrl(b);
+        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; img.loading = 'lazy'; img.onerror = () => img.remove(); li.append(img); }
+        const t = document.createElement('p'); t.className = 'mt-1 font-medium'; t.textContent = b.title; li.append(t);
+        const a = document.createElement('p'); a.className = 'text-sm text-muted-foreground'; a.textContent = b.authors; li.append(a);
+        if (b.shelf === 'reading' && b.percent != null) { const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = `${Math.round(b.percent)}% read`; li.append(p); }
+        ul.append(li);
+      }
+    }).catch((e) => { status.textContent = `Could not load books (${e.message}).`; });
+  }
+</script>
