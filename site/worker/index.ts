@@ -107,7 +107,7 @@ async function resolveImport(body: { source: string; id?: string | number; url?:
 }
 
 async function api(req: Request, env: Env, url: URL): Promise<Response> {
-  const p = url.pathname.replace(/\/+$/, '');
+  const p = url.pathname.replace(/^\/books/, '').replace(/\/+$/, '');
   const m = req.method;
 
   // Public reads.
@@ -189,7 +189,7 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+    if (url.pathname === '/books/api' || url.pathname.startsWith('/books/api/')) {
       try { return await api(req, env, url); } catch (e) { return json({ error: (e as Error).message }, 500); }
     }
     return env.ASSETS.fetch(req);

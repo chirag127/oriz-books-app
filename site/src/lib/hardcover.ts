@@ -15,7 +15,7 @@ export const LIBRARY_QUERY = `query OrizLibrary($offset: Int!) {
       rating
       first_started_reading_date
       last_read_date
-      book { id title pages contributions { author { name } } }
+      book { id title pages contributions { contribution author { name } } }
       edition { isbn_13 pages }
       user_book_reads(order_by: {id: desc}, limit: 1) { progress_pages started_at finished_at }
     }
@@ -28,7 +28,7 @@ export interface HcUserBook {
   rating: number | null;
   first_started_reading_date?: string | null;
   last_read_date?: string | null;
-  book: { id: number; title: string; pages: number | null; contributions?: { author: { name: string } | null }[] };
+  book: { id: number; title: string; pages: number | null; contributions?: { contribution?: string | null; author: { name: string } | null }[] };
   edition?: { isbn_13: string | null; pages: number | null } | null;
   user_book_reads?: { progress_pages: number | null; started_at: string | null; finished_at: string | null }[];
 }
@@ -41,7 +41,7 @@ export interface MappedBook {
 export function mapUserBook(ub: HcUserBook): MappedBook | null {
   const shelf = HC_STATUS[ub.status_id];
   if (!shelf || !ub.book?.title) return null;
-  const authors = (ub.book.contributions ?? []).map((c) => c.author?.name).filter(Boolean).join(', ');
+  const authors = (ub.book.contributions ?? []).filter((c) => !c.contribution || c.contribution === 'Author').map((c) => c.author?.name).filter(Boolean).join(', ');
   const pages = ub.edition?.pages ?? ub.book.pages ?? null;
   const read = ub.user_book_reads?.[0];
   let percent: number | null = null;

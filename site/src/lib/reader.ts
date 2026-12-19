@@ -1,8 +1,9 @@
 /** Browser reader: foliate-js for EPUB (vendored at /vendor/foliate-js), pdf.js for PDF. */
-const FOLIATE = '/vendor/foliate-js/view.js';
+const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const FOLIATE = B + '/vendor/foliate-js/view.js';
 
 async function saveProgress(id: string, percent: number, locator: string | null, page?: number) {
-  await fetch(`/api/books/${id}/progress`, {
+  await fetch(`${B}/api/books/${id}/progress`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ percent: Math.min(100, Math.max(0, percent)), locator, page, device: 'web' }),
@@ -15,10 +16,10 @@ export async function startReader() {
   const view = document.getElementById('reader-view')!;
   if (!id || !/^\d+$/.test(id)) return;
   status.textContent = 'Loading book...';
-  const res = await fetch(`/api/books/${id}/file`);
+  const res = await fetch(`${B}/api/books/${id}/file`);
   if (!res.ok) { status.textContent = `Could not load the book (HTTP ${res.status}).`; return; }
   const blob = await res.blob();
-  const last = (await fetch(`/api/books/${id}/progress`).then((r) => r.json()).catch(() => null)) as { locator?: string; page?: number } | null;
+  const last = (await fetch(`${B}/api/books/${id}/progress`).then((r) => r.json()).catch(() => null)) as { locator?: string; page?: number } | null;
   let timer = 0;
   const later = (f: () => void) => { clearTimeout(timer); timer = window.setTimeout(f, 1500); };
 

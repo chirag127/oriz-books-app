@@ -14,7 +14,7 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
   type Row = { id: number; title: string; authors: string; isbn13: string | null; cover_id: number | null; shelf: string; percent: number | null };
   const lists = document.querySelectorAll<HTMLElement>('[data-shelf-list]');
   let data: Promise<Row[]> | null = null;
-  const load = () => (data ??= fetch('/api/shelves').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => j.books as Row[]));
+  const load = () => (data ??= fetch(`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/api/shelves`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => j.books as Row[]));
   for (const el of lists) {
     const status = el.querySelector<HTMLElement>('[data-status]')!;
     const ul = el.querySelector<HTMLElement>('[data-books]')!;

@@ -31,7 +31,7 @@ describe('shelf logic', () => {
 describe('hardcover mapping', () => {
   const ub = {
     id: 1, status_id: 2, rating: 4,
-    book: { id: 99, title: ' Dune ', pages: 400, contributions: [{ author: { name: 'Frank Herbert' } }] },
+    book: { id: 99, title: ' Dune ', pages: 400, contributions: [{ author: { name: 'Frank Herbert' } }, { contribution: 'Illustrator', author: { name: 'X Y' } }] },
     edition: { isbn_13: '9780441013593', pages: 200 },
     user_book_reads: [{ progress_pages: 50, started_at: '2026-01-01', finished_at: null }],
   };

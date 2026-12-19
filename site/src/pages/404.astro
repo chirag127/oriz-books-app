@@ -3,5 +3,5 @@ import Layout from '../layouts/BaseLayout.astro';
 ---
 <Layout title="Not found | ORIZ Books" description="Page not found." noindex>
   <h1 class="text-3xl font-bold">Page not found</h1>
-  <p><a class="underline" href="/">Go to the book lists</a></p>
+  <p><a class="underline" href={`${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`}>Go to the book lists</a></p>
 </Layout>
