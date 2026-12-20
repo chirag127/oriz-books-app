@@ -1,6 +1,8 @@
 # Copy to .dev.vars for local dev. Never commit .dev.vars.
 HARDCOVER_TOKEN=
-GITHUB_TOKEN=
+# Telegram alerts on sync failure. Empty means alerts are skipped (and logged).
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
 # Owner check for private routes. Set at least one. Placeholders only; real values go in Worker secrets.
 OWNER_EMAIL=owner@example.com
 OWNER_UID=

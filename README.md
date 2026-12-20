@@ -1,8 +1,8 @@
 # oriz-books
 
-Single-user book tracker and reader for oriz.in/books/. Public reading lists, private reader.
+Single-user book tracker for oriz.in/books/. Public reading lists; only the owner changes shelves. Reading happens in the Readest app; the old browser reader is gone (`/books/reader/*` answers 301 to `/books/`).
 
-Stack: Astro (static, oriz-kit shell) served as Cloudflare Worker static assets. Only `/api/*` runs Worker code. D1 for data. foliate-js (EPUB) and pdf.js (PDF) in the browser. Book files live in the private repo `chirag127/oriz-books-library`.
+Stack: Astro (static, oriz-kit shell) served as Cloudflare Worker static assets. Only `/api/*` runs Worker code (Hono). D1 for data.
 
 ## Local
 
@@ -22,16 +22,25 @@ The kit is a sibling path inside oriz-site (`../../oriz-misc/subs/oriz-kit`), so
 
 Public: `GET /api/shelves`, `GET /api/health`.
 Sign-in check: `POST /api/auth/session` (Turnstile token in the body when `TURNSTILE_SECRET` is set, plus the ID token).
-Private (Firebase ID token in `Authorization: Bearer`, verified in the Worker against Google's securetoken keys; only `OWNER_EMAIL` and/or `OWNER_UID` pass; 401 for no or bad token, 403 for another user): `GET /api/lookup?q=`, `POST /api/books`, `PUT /api/books/:id/shelf`, `GET|POST /api/books/:id/progress`, `GET /api/books/:id/file`, `POST /api/books/:id/import`, `POST /api/sync/hardcover`, `GET /api/sync-log`.
+Private (Firebase ID token in `Authorization: Bearer`, verified in the Worker against Google's securetoken keys; only `OWNER_EMAIL` and/or `OWNER_UID` pass; 401 for no or bad token, 403 for another user): `GET /api/me`, `GET /api/lookup?q=`, `POST /api/books`, `PUT /api/books/:id/shelf`, `POST /api/sync/hardcover`, `POST /api/sync/openlibrary`, `GET /api/sync-log`.
 
-Import sources (legal only): `{"source":"gutenberg","id":1342}`, `{"source":"standardebooks","id":"jane-austen/pride-and-prejudice"}`, `{"source":"archive","id":"<item>"}` (must be marked public domain or open license), `{"source":"user","url":"https://..."}` for files you own. Files over 95 MB: attach to a Release in the library repo by hand.
+Shelf pages show a small shelf picker under each cover for the owner only (after sign-in on this browser).
 
 Goodreads, one time: `node scripts/goodreads-import.ts export.csv > gr.sql`, then `wrangler d1 execute oriz-books --remote --file gr.sql`.
 
+## Sync
+
+One Worker cron (`17 */6 * * *`) runs both jobs. Do not add cron triggers (free plan: 5 per account).
+
+- Hardcover, two way. The site is the source of truth. For a book on both sides, the newer write wins by timestamp (site `shelves.updated_at` against Hardcover `user_books.updated_at`); the site wins a tie. Pull reads `me { user_books }`. Push uses `update_user_book(id, object: {status_id})`, or `insert_user_book(object: {book_id, status_id})` when the book has no library entry. An owner shelf change on the site is pushed at once when the book is linked to Hardcover. Status ids 1, 2, 3 map to want_to_read, reading, read; 4 (paused) maps to reading; 5 and 6 are skipped. At most 10 pushes per run; the rest go on the next run.
+- Open Library, read only. Reads the public lists `https://openlibrary.org/people/<OPENLIBRARY_USER>/books/{want-to-read,currently-reading,already-read}.json`. Lower priority than the site: it only adds books the site does not have and never changes a site shelf. Nothing is written to Open Library and no login is stored.
+- `sync_log` gets one row per change (source, direction, book, old shelf, new shelf, time) plus one summary row per run.
+- Alerts: when a sync fails or the cron run throws, one short Telegram message goes out (`src/lib/notify.ts`, a small `notify` interface). If `TELEGRAM_BOT_TOKEN` or `TELEGRAM_CHAT_ID` is unset, the alert is skipped and logged.
+
 ## Owner steps (not done by the build)
 
-1. D1: `wrangler d1 create oriz-books`. Paste the id into `site/wrangler.jsonc`. Run `wrangler d1 migrations apply oriz-books --remote`.
-2. Secrets: `wrangler secret put HARDCOVER_TOKEN` (from hardcover.app, Settings, API). `wrangler secret put GITHUB_TOKEN` (fine-grained, Contents read and write on oriz-books-library only).
+1. D1: run `wrangler d1 migrations apply oriz-books --remote` after each new file in `site/migrations/`.
+2. Worker secrets: `HARDCOVER_TOKEN` (hardcover.app, Settings, API), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Public var `OPENLIBRARY_USER` is in `wrangler.jsonc`.
 3. Deploy: `cd site && pnpm build && wrangler deploy`. The site is served at `oriz.in/books/` through the zone route `oriz.in/books*`.
 4. Owner sign-in (Firebase, shared project `oriz-in`, no Cloudflare Access):
    - Worker secrets: `wrangler secret put OWNER_EMAIL` (and/or `OWNER_UID`). Never commit them. Unset means nobody gets in.
@@ -40,7 +49,5 @@ Goodreads, one time: `node scripts/goodreads-import.ts export.csv > gr.sql`, the
    - Turnstile on `/sign-in/`: build env `PUBLIC_TURNSTILE_SITE_KEY`, Worker secret `TURNSTILE_SECRET`. Empty key means the widget is not loaded. Test keys are in `site/.dev.vars.example`.
 5. Backup Action secrets on this repo: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `AGE_RECIPIENT` (`age-keygen`, keep the private key offline), `LIBRARY_TOKEN`.
 6. Oracle: see `oracle/README.md`.
-
-Hardcover sync runs every 6 hours by Worker cron. Status ids 1, 2, 3 map to want_to_read, reading, read; 4 (paused) maps to reading; 5 and 6 are skipped.
 
 License: AGPL-3.0-or-later.

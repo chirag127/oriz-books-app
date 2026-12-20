@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { coverLoading, EAGER_COVERS } from '../src/lib/covers';
 import { cleanIsbn, parseCsv, parseGoodreads } from '../src/lib/goodreads';
 import { authHeader, mapUserBook } from '../src/lib/hardcover';
-import { classifyUrl, isArchivePublicDomain, standardEbooksEpubUrl } from '../src/lib/legal-sources';
-import { moveToShelf, shelfForProgress } from '../src/lib/shelves';
+import { moveToShelf } from '../src/lib/shelves';
 
 describe('shelf logic', () => {
   const now = '2026-12-19T00:00:00Z';
@@ -19,12 +18,6 @@ describe('shelf logic', () => {
   });
   it('rejects unknown shelves', () => {
     expect(() => moveToShelf(null, 'nope' as never, now)).toThrow();
-  });
-  it('progress moves shelves', () => {
-    expect(shelfForProgress('want_to_read', 10)).toBe('reading');
-    expect(shelfForProgress('reading', 100)).toBe('read');
-    expect(shelfForProgress(null, 0)).toBe('want_to_read');
-    expect(() => shelfForProgress('reading', 101)).toThrow();
   });
 });
 
@@ -71,23 +64,6 @@ describe('goodreads csv', () => {
   it('cleans isbn', () => {
     expect(cleanIsbn('="0441013597"')).toBe('0441013597');
     expect(cleanIsbn('12')).toBeNull();
-  });
-});
-
-describe('legal sources', () => {
-  it('classifies hosts and rejects http', () => {
-    expect(classifyUrl('https://www.gutenberg.org/ebooks/1')).toBe('gutenberg');
-    expect(classifyUrl('https://ia800.us.archive.org/x')).toBe('archive');
-    expect(classifyUrl('https://example.com/a.epub')).toBe('user');
-    expect(() => classifyUrl('http://example.com')).toThrow();
-  });
-  it('builds standard ebooks url', () => {
-    expect(standardEbooksEpubUrl('jane-austen/pride-and-prejudice')).toBe('https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice/downloads/jane-austen_pride-and-prejudice.epub');
-    expect(() => standardEbooksEpubUrl('../x')).toThrow();
-  });
-  it('checks archive license', () => {
-    expect(isArchivePublicDomain({ licenseurl: 'http://creativecommons.org/publicdomain/mark/1.0/' })).toBe(true);
-    expect(isArchivePublicDomain({ rights: 'All rights reserved' })).toBe(false);
   });
 });
 

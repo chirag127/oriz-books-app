@@ -7,16 +7,57 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
 <section class="my-6" data-shelf-list data-shelf={shelf ?? ''} data-limit={limit} data-hide-empty={hideEmpty ? "1" : ""}>
   <h2 class={countHeading ? "sr-only" : "mb-3 text-xl font-semibold"} data-heading>{countHeading ? "Books" : heading}</h2>
   <p data-status class="text-muted-foreground">Loading books...</p>
+  <p data-move-status role="status" class="text-sm"></p>
   <ul class="book-grid" data-books></ul>
 </section>
 <script>
+  import { hasSessionHint } from '@chirag127/auth';
   import { coverLoading } from '../lib/covers';
   import { coverUrl } from '../lib/openlibrary';
+  import { SHELF_LABELS, SHELVES } from '../lib/shelves';
+  const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+  /** Owner-only shelf mover. Firebase loads only for a browser that signed in before; the Worker checks the token on every write. */
+  async function ownerHeaders(): Promise<Record<string, string> | null> {
+    if (!hasSessionHint()) return null;
+    const { authHeaders } = await import('../lib/auth-client');
+    const headers = await authHeaders();
+    const res = await fetch(`${B}/api/me`, { headers });
+    return res.ok ? headers : null;
+  }
+  let owner: Promise<Record<string, string> | null> | null = null;
+  function addMover(li: HTMLElement, b: { id: number; title: string; shelf: string }, list: HTMLElement) {
+    (owner ??= ownerHeaders().catch(() => null)).then((headers) => {
+      if (!headers) return;
+      const sel = document.createElement('select');
+      sel.className = 'shelf-move';
+      sel.setAttribute('aria-label', `Shelf for ${b.title}`);
+      for (const s of SHELVES) { const o = document.createElement('option'); o.value = s; o.textContent = SHELF_LABELS[s]; o.selected = s === b.shelf; sel.append(o); }
+      const out = list.querySelector<HTMLElement>('[data-move-status]')!;
+      sel.addEventListener('change', async () => {
+        const next = sel.value as keyof typeof SHELF_LABELS;
+        sel.disabled = true;
+        try {
+          const res = await fetch(`${B}/api/books/${b.id}/shelf`, { method: 'PUT', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify({ shelf: next }) });
+          const j = (await res.json().catch(() => ({}))) as { error?: string; sync?: { status: string; detail?: string } };
+          if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+          const hc = j.sync?.status === 'ok' ? ' Saved to Hardcover too.' : j.sync?.status === 'error' ? ` Hardcover did not take it (${j.sync.detail ?? 'error'}); the next sync retries.` : '';
+          out.textContent = `Moved ${b.title} to ${SHELF_LABELS[next]}.${hc}`;
+          b.shelf = next;
+          if (list.dataset.shelf && list.dataset.shelf !== next) li.remove();
+        } catch (e) {
+          sel.value = b.shelf;
+          out.textContent = `Could not move ${b.title} (${(e as Error).message}).`;
+        } finally { sel.disabled = false; }
+      });
+      li.append(sel);
+    });
+  }
   type Row = { id: number; title: string; authors: string; isbn13: string | null; cover_id: number | null; shelf: string; percent: number | null };
   const lists = document.querySelectorAll<HTMLElement>('[data-shelf-list]');
   let data: Promise<Row[]> | null = null;
   let shown = 0;
-  const load = () => (data ??= fetch(`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/api/shelves`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => j.books as Row[]));
+  const load = () => (data ??= fetch(`${B}/api/shelves`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((j) => j.books as Row[]));
   for (const el of lists) {
     const status = el.querySelector<HTMLElement>('[data-status]')!;
     const ul = el.querySelector<HTMLElement>('[data-books]')!;
@@ -33,6 +74,7 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
         const t = document.createElement('p'); t.className = 'book-title'; t.textContent = b.title; t.title = b.title; li.append(t);
         const a = document.createElement('p'); a.className = 'text-sm text-muted-foreground'; a.textContent = b.authors; li.append(a);
         if (b.shelf === 'reading' && b.percent != null) { const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = `${Math.round(b.percent)}% read`; li.append(p); }
+        addMover(li, b, el);
         ul.append(li);
       }
     }).catch((e) => { status.textContent = `Could not load books (${e.message}).`; });

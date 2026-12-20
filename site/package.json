@@ -2,7 +2,7 @@
   "name": "oriz-books",
   "version": "0.1.0",
   "private": true,
-  "description": "ORIZ Books: a single-user book tracker and reader for oriz.in/books/.",
+  "description": "ORIZ Books: a single-user book tracker for oriz.in/books/.",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro build && wrangler dev",
-    "build": "node scripts/vendor-foliate.mjs && astro build",
+    "build": "astro build && node scripts/place-redirects.mjs",
     "preview": "wrangler dev --port 8790",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -25,8 +25,8 @@
     "@chirag127/oriz-shell": "file:../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/vite": "4.3.5",
     "astro": "^7.5.1",
+    "hono": "4.13.23",
     "lucide-react": "^1.90.0",
-    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",

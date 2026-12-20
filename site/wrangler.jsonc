@@ -16,13 +16,14 @@
     { "binding": "DB", "database_name": "oriz-books", "database_id": "96854961-551a-43fc-b9ee-3872149f1351", "migrations_dir": "migrations" }
   ],
   "vars": {
-    "LIBRARY_REPO": "chirag127/oriz-books-library",
     // Public Firebase project id (shared oriz.in project). Private routes accept only its ID tokens.
-    "FIREBASE_PROJECT_ID": "oriz-in"
+    "FIREBASE_PROJECT_ID": "oriz-in",
+    // Public Open Library username. Its reading log is read only; nothing is written to Open Library.
+    "OPENLIBRARY_USER": "singhal127"
     // Secrets (wrangler secret put, never here): OWNER_EMAIL and/or OWNER_UID, TURNSTILE_SECRET,
-    // HARDCOVER_TOKEN, GITHUB_TOKEN.
+    // HARDCOVER_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
   },
-  // Hardcover sync every 6 hours.
+  // One cron: Hardcover two-way sync and Open Library read every 6 hours. Do not add more (free plan: 5 per account).
   "triggers": { "crons": ["17 */6 * * *"] },
   // Served at oriz.in/books/ by the zone route oriz.in/books* (added by the oriz-site coordinator).
   "workers_dev": true

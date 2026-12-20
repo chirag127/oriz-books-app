@@ -6,7 +6,6 @@ html { font-size: 18px; }
 body { font-family: var(--font-sans); line-height: 1.6; }
 .book-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(8rem, calc(50% - .5rem)), 1fr)); }
 .book-grid img { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; border-radius: .5rem; background: var(--muted); }
-#reader-view { height: 80vh; border: 1px solid var(--border); border-radius: .5rem; overflow: auto; }
 .book-grid .cover-fallback { aspect-ratio: 2 / 3; width: 100%; border-radius: .5rem; border: 1px solid var(--border); background: var(--muted); color: var(--muted-foreground); display: grid; place-items: center; padding: .75rem; text-align: center; font-size: .85rem; font-weight: 600; overflow: hidden; }
 :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 /* Header: flat kit links, 6px radius, underline for current page, uniform icon buttons. */
@@ -32,5 +31,7 @@ body { font-family: var(--font-sans); line-height: 1.6; }
 .book-grid .cover-fallback { background: #3b2f63; color: #fff; border: none; display: flex; flex-direction: column; justify-content: center; gap: .5rem; font-family: Georgia, 'Times New Roman', serif; }
 .book-grid .cover-fallback .cf-title { font-size: .9rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .book-grid .cover-fallback .cf-author { font-size: .72rem; font-family: var(--font-sans); font-weight: 400; }
+/* Owner-only shelf mover under each cover. */
+.book-grid .shelf-move { margin-top: .35rem; width: 100%; min-height: 2.5rem; padding: 0 .5rem; border: 1px solid var(--input, var(--border)); border-radius: 6px; background: var(--background); color: var(--foreground); font-size: .85rem; }
 /* Palette input sits flush with the dialog edge (overflow hidden): keep its focus ring inside the box. */
 [data-slot="command-input"]:focus-visible { outline: 3px solid var(--ring); outline-offset: -4px; border-radius: 6px; }

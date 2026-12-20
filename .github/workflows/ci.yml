@@ -22,4 +22,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # The Worker imports hono (no dependencies of its own); unpack only that package.
+      - run: mkdir -p node_modules/hono && tar -xzf "$(npm pack hono@4.13.23 --silent)" -C node_modules/hono --strip-components=1
       - run: npx -y vitest@5.1.2 run

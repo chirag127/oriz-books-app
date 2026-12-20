@@ -1,4 +1,4 @@
-// Browser side of the owner sign-in. Firebase loads only when a page calls into it (sign-in and reader pages).
+// Browser side of the owner sign-in. Firebase loads only when a page calls into it (sign-in, and shelf pages after a past sign-in).
 import { firebaseConfigFromEnv, getIdToken, initAuth } from '@chirag127/auth';
 
 const env = import.meta.env;

@@ -2,6 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { clearFirebaseKeyCache, isOwner, SECURETOKEN_JWKS_URL, verifyFirebaseIdToken } from '../src/lib/firebase-token';
 import { TURNSTILE_VERIFY_URL, verifyTurnstile } from '../src/lib/turnstile';
 import worker, { type Env } from '../worker/index';
+import { fakeD1 } from './fake-d1';
 
 const PROJECT = 'demo-books';
 const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -93,7 +94,7 @@ describe('owner check', () => {
 describe('worker private routes', () => {
   const stmt = { bind() { return stmt; }, all: async () => ({ results: [] }), first: async () => null, run: async () => ({}) };
   const baseEnv = {
-    ASSETS: { fetch: async () => new Response('asset') }, DB: { prepare: () => stmt }, LIBRARY_REPO: 'x/y',
+    ASSETS: { fetch: async () => new Response('asset') }, DB: { prepare: () => stmt },
     FIREBASE_PROJECT_ID: PROJECT, OWNER_EMAIL: 'owner@example.com',
   };
   const call = (path: string, headers: Record<string, string> = {}, env: Record<string, unknown> = baseEnv) =>
@@ -135,6 +136,59 @@ describe('worker private routes', () => {
   });
 });
 
+describe('private shelf writes', () => {
+  const seed = () => {
+    const f = fakeD1();
+    f.db.exec(`INSERT INTO books (id, title, authors) VALUES (1, 'A', 'Ann Author');
+      INSERT INTO shelves (book_id, shelf, updated_at) VALUES (1, 'want_to_read', '2026-12-01T00:00:00.000Z');`);
+    return f;
+  };
+  const env = (f: ReturnType<typeof fakeD1>) => ({
+    ASSETS: { fetch: async () => new Response('asset') }, DB: f.d1, FIREBASE_PROJECT_ID: PROJECT, OWNER_EMAIL: 'owner@example.com',
+  }) as unknown as Env;
+  const send = (f: ReturnType<typeof fakeD1>, method: string, path: string, headers: Record<string, string> = {}, body?: unknown) =>
+    worker.fetch(new Request(`https://oriz.in${path}`, {
+      method, headers: { 'content-type': 'application/json', ...headers }, body: body === undefined ? undefined : JSON.stringify(body),
+    }), env(f));
+  const bearer = (t: string) => ({ authorization: `Bearer ${t}` });
+
+  it('needs the owner token to move a book, and logs the change', async () => {
+    const f = seed();
+    expect((await send(f, 'PUT', '/books/api/books/1/shelf', {}, { shelf: 'reading' })).status).toBe(401);
+    expect((await send(f, 'PUT', '/books/api/books/1/shelf', bearer('junk'), { shelf: 'reading' })).status).toBe(401);
+    const other = await token(claims({ sub: 'other-uid', email: 'other@example.com' }));
+    expect((await send(f, 'PUT', '/books/api/books/1/shelf', bearer(other), { shelf: 'reading' })).status).toBe(403);
+    expect(f.rows('SELECT shelf FROM shelves')).toEqual([{ shelf: 'want_to_read' }]);
+    expect(f.rows('SELECT * FROM sync_log')).toEqual([]);
+
+    const ok = await send(f, 'PUT', '/books/api/books/1/shelf/', bearer(await token(claims())), { shelf: 'reading' });
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toMatchObject({ shelf: 'reading', sync: { status: 'local' } });
+    expect(f.rows('SELECT shelf FROM shelves')).toEqual([{ shelf: 'reading' }]);
+    expect(f.rows('SELECT source, book_id, old_shelf, new_shelf FROM sync_log')).toEqual([{ source: 'site', book_id: 1, old_shelf: 'want_to_read', new_shelf: 'reading' }]);
+  });
+  it('rejects a bad shelf and an unknown book', async () => {
+    const f = seed();
+    const t = bearer(await token(claims()));
+    expect((await send(f, 'PUT', '/books/api/books/1/shelf', t, { shelf: 'dnf' })).status).toBe(400);
+    expect((await send(f, 'PUT', '/books/api/books/9/shelf', t, { shelf: 'read' })).status).toBe(404);
+  });
+  it('needs the owner token to add a book or run a sync', async () => {
+    const f = seed();
+    expect((await send(f, 'POST', '/books/api/books', {}, { title: 'X' })).status).toBe(401);
+    expect((await send(f, 'POST', '/books/api/sync/hardcover')).status).toBe(401);
+    expect((await send(f, 'POST', '/books/api/sync/openlibrary')).status).toBe(401);
+  });
+  it('the old reader routes are gone', async () => {
+    const f = seed();
+    const t = bearer(await token(claims()));
+    expect((await send(f, 'GET', '/books/api/books/1/file', t)).status).toBe(404);
+    expect((await send(f, 'POST', '/books/api/books/1/import', t, { source: 'gutenberg', id: 1 })).status).toBe(404);
+    expect((await send(f, 'GET', '/books/api/books/1/progress', t)).status).toBe(404);
+    expect((await send(f, 'POST', '/books/api/books/1/progress', t, { percent: 5 })).status).toBe(404);
+  });
+});
+
 describe('turnstile', () => {
   it('rejects a missing token without calling siteverify', async () => {
     expect(await verifyTurnstile(undefined, PASS_SECRET)).toBe(false);
@@ -155,7 +209,7 @@ describe('turnstile', () => {
 
   const stmt = { bind() { return stmt; }, all: async () => ({ results: [] }), first: async () => null, run: async () => ({}) };
   const env = {
-    ASSETS: { fetch: async () => new Response('asset') }, DB: { prepare: () => stmt }, LIBRARY_REPO: 'x/y',
+    ASSETS: { fetch: async () => new Response('asset') }, DB: { prepare: () => stmt },
     FIREBASE_PROJECT_ID: PROJECT, OWNER_EMAIL: 'owner@example.com', TURNSTILE_SECRET: PASS_SECRET,
   } as unknown as Env;
   const session = async (body: unknown, bearer?: string) =>

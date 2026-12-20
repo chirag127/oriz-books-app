@@ -3,7 +3,7 @@
   "name": "Books",
   "path": "/books/",
   "category": "books",
-  "description": "What I am reading, want to read and have read, synced from Hardcover. The reader is private.",
+  "description": "What I am reading, want to read and have read, synced with Hardcover and Open Library.",
   "status": "live",
   "icon": "book",
   "items": [

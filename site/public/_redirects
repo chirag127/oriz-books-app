@@ -1,0 +1,4 @@
+# The browser reader is gone; reading happens in the Readest app.
+/books/reader /books/ 301
+/books/reader/ /books/ 301
+/books/reader/* /books/ 301

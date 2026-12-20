@@ -18,11 +18,3 @@ export function moveToShelf(prev: ShelfState | null, next: Shelf, now: string): 
   }
   return { shelf: next, started_at: prev?.started_at ?? now, finished_at: prev?.shelf === 'read' && prev.finished_at ? prev.finished_at : now };
 }
-
-/** Progress at 100 percent finishes the book. */
-export function shelfForProgress(current: Shelf | null, percent: number): Shelf {
-  if (!Number.isFinite(percent) || percent < 0 || percent > 100) throw new Error('percent must be 0 to 100');
-  if (percent >= 100) return 'read';
-  if (percent > 0) return current === 'read' ? 'read' : 'reading';
-  return current ?? 'want_to_read';
-}

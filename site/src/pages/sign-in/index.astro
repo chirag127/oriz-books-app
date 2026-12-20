@@ -3,9 +3,9 @@ import Layout from '../../layouts/BaseLayout.astro';
 // Empty site key: the Turnstile script is not loaded and the Worker skips the check (TURNSTILE_SECRET unset).
 const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
 ---
-<Layout title="Sign in | ORIZ Books" description="Owner sign-in for the private reader." noindex>
+<Layout title="Sign in | ORIZ Books" description="Owner sign-in for changing shelves." noindex>
   <h1 class="text-2xl font-bold">Sign in</h1>
-  <p class="mt-2 text-muted-foreground">Only the owner can open the reader and change shelves.</p>
+  <p class="mt-2 text-muted-foreground">Only the owner can change shelves.</p>
   <form id="signin" class="mt-6 grid max-w-sm gap-4" data-sitekey={siteKey}>
     {siteKey && <div id="ts-widget" class="min-h-[65px]"></div>}
     <button id="signin-go" type="submit" class="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-50">Sign in with Google</button>
@@ -53,7 +53,7 @@ const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
     });
     captcha = '';
     if (widget !== undefined) w.turnstile?.reset(widget);
-    if (res.ok) status.innerHTML = `Signed in as the owner. <a class="underline" href="${B}/reader/">Open the reader</a>.`;
+    if (res.ok) status.innerHTML = `Signed in as the owner. <a class="underline" href="${B}/reading/">Change shelves</a>.`;
     else if (res.status === 403) status.textContent = 'This account is not allowed here, or the check failed. Try again.';
     else status.textContent = `Sign-in check failed (HTTP ${res.status}).`;
   }
