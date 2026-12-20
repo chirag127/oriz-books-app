@@ -8,7 +8,7 @@ export interface OlMatch { ol_key: string; title: string; authors: string; cover
 
 export async function searchOpenLibrary(q: string, fetcher: typeof fetch = fetch): Promise<OlMatch[]> {
   const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=10&fields=key,title,author_name,cover_i,isbn,number_of_pages_median`;
-  const res = await fetcher(url, { headers: { 'user-agent': 'oriz-books (books.oriz.in)' } });
+  const res = await fetcher(url, { headers: { 'user-agent': 'oriz-books (oriz.in/books)' } });
   if (!res.ok) throw new Error(`Open Library HTTP ${res.status}`);
   const j = (await res.json()) as { docs: { key: string; title: string; author_name?: string[]; cover_i?: number; isbn?: string[]; number_of_pages_median?: number }[] };
   return j.docs.map((d) => ({

@@ -1,6 +1,6 @@
 # oriz-books
 
-Single-user book tracker and reader for books.oriz.in. Public reading lists, private reader.
+Single-user book tracker and reader for oriz.in/books/. Public reading lists, private reader.
 
 Stack: Astro (static, oriz-kit shell) served as Cloudflare Worker static assets. Only `/api/*` runs Worker code. D1 for data. foliate-js (EPUB) and pdf.js (PDF) in the browser. Book files live in the private repo `chirag127/oriz-books-library`.
 
