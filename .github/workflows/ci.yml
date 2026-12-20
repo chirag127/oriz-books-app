@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      # The Worker imports hono (no dependencies of its own); unpack only that package.
-      - run: mkdir -p node_modules/hono && tar -xzf "$(npm pack hono@4.13.23 --silent)" -C node_modules/hono --strip-components=1
-      - run: npx -y vitest@5.1.2 run
+      # pnpm install needs the kit (file: deps), so install only what the tests import, at the repo root.
+      # Node finds ../node_modules from site/, so vitest.config.ts resolves vitest/config and the Worker resolves hono.
+      - run: npm install --prefix .. --no-save --no-package-lock --no-audit --no-fund vitest@5.1.2 hono@4.13.23
+      - run: ../node_modules/.bin/vitest run
