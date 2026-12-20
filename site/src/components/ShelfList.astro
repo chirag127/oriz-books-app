@@ -12,8 +12,7 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
 </section>
 <script>
   import { hasSessionHint } from '@chirag127/auth';
-  import { coverLoading } from '../lib/covers';
-  import { coverUrl } from '../lib/openlibrary';
+  import { buildCover } from '../lib/covers';
   import { SHELF_LABELS, SHELVES } from '../lib/shelves';
   const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
@@ -68,9 +67,7 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
       status.textContent = mine.length ? '' : 'No books on this shelf yet.';
       for (const b of mine) {
         const li = document.createElement('li');
-        const src = coverUrl(b);
-        const fallback = () => { const d = document.createElement('div'); d.className = 'cover-fallback'; d.setAttribute('aria-hidden', 'true'); const t = document.createElement('span'); t.className = 'cf-title'; t.textContent = b.title; const au = document.createElement('span'); au.className = 'cf-author'; au.textContent = b.authors; d.append(t, au); return d; };
-        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; const ld = coverLoading(shown++); img.loading = ld.loading; img.fetchPriority = ld.fetchPriority; img.width = 180; img.height = 270; img.onload = () => { if (img.naturalWidth < 2) img.replaceWith(fallback()); }; img.onerror = () => img.replaceWith(fallback()); li.append(img); } else li.append(fallback());
+        li.append(buildCover(document, b, shown++));
         const t = document.createElement('p'); t.className = 'book-title'; t.textContent = b.title; t.title = b.title; li.append(t);
         const a = document.createElement('p'); a.className = 'text-sm text-muted-foreground'; a.textContent = b.authors; li.append(a);
         if (b.shelf === 'reading' && b.percent != null) { const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = `${Math.round(b.percent)}% read`; li.append(p); }

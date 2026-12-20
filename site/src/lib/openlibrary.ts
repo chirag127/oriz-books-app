@@ -2,9 +2,10 @@ import type { Shelf } from './shelves';
 
 const UA = 'oriz-books (oriz.in/books)';
 
+/** `default=false` makes Open Library answer 404 instead of a blank 1x1 image when it has no cover (openlibrary.org/dev/docs/api/covers). */
 export function coverUrl(b: { cover_id?: number | null; isbn13?: string | null }, size: 'S' | 'M' | 'L' = 'M'): string | null {
-  if (b.cover_id) return `https://covers.openlibrary.org/b/id/${b.cover_id}-${size}.jpg`;
-  if (b.isbn13) return `https://covers.openlibrary.org/b/isbn/${b.isbn13}-${size}.jpg`;
+  if (b.cover_id) return `https://covers.openlibrary.org/b/id/${b.cover_id}-${size}.jpg?default=false`;
+  if (b.isbn13) return `https://covers.openlibrary.org/b/isbn/${b.isbn13}-${size}.jpg?default=false`;
   return null;
 }
 
