@@ -32,8 +32,8 @@ Goodreads, one time: `node scripts/goodreads-import.ts export.csv > gr.sql`, the
 
 1. D1: `wrangler d1 create oriz-books`. Paste the id into `site/wrangler.jsonc`. Run `wrangler d1 migrations apply oriz-books --remote`.
 2. Secrets: `wrangler secret put HARDCOVER_TOKEN` (from hardcover.app, Settings, API). `wrangler secret put GITHUB_TOKEN` (fine-grained, Contents read and write on oriz-books-library only).
-3. Deploy: `cd site && pnpm build && wrangler deploy`. Attach the custom domain `books.oriz.in` in the dashboard (Workers, oriz-books, Domains).
-4. Owner sign-in (Firebase, shared project `oriz-app`, no Cloudflare Access):
+3. Deploy: `cd site && pnpm build && wrangler deploy`. The site is served at `oriz.in/books/` through the zone route `oriz.in/books*`.
+4. Owner sign-in (Firebase, shared project `oriz-in`, no Cloudflare Access):
    - Worker secrets: `wrangler secret put OWNER_EMAIL` (and/or `OWNER_UID`). Never commit them. Unset means nobody gets in.
    - `FIREBASE_PROJECT_ID` is a public var in `wrangler.jsonc`.
    - Build env: `PUBLIC_FIREBASE_API_KEY`, `PUBLIC_FIREBASE_AUTH_DOMAIN`, `PUBLIC_FIREBASE_PROJECT_ID`, `PUBLIC_FIREBASE_APP_ID`. Empty means sign-in shows as not set up.

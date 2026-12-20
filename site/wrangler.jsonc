@@ -18,12 +18,12 @@
   "vars": {
     "LIBRARY_REPO": "chirag127/oriz-books-library",
     // Public Firebase project id (shared oriz.in project). Private routes accept only its ID tokens.
-    "FIREBASE_PROJECT_ID": "oriz-app"
+    "FIREBASE_PROJECT_ID": "oriz-in"
     // Secrets (wrangler secret put, never here): OWNER_EMAIL and/or OWNER_UID, TURNSTILE_SECRET,
     // HARDCOVER_TOKEN, GITHUB_TOKEN.
   },
   // Hardcover sync every 6 hours.
   "triggers": { "crons": ["17 */6 * * *"] },
-  // Preview on workers.dev only. The owner attaches books.oriz.in.
+  // Served at oriz.in/books/ by the zone route oriz.in/books* (added by the oriz-site coordinator).
   "workers_dev": true
 }
