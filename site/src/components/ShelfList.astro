@@ -1,11 +1,11 @@
 ---
 import { SHELF_LABELS, type Shelf } from '../lib/shelves';
-interface Props { shelf?: Shelf; limit?: number }
-const { shelf, limit = 0 } = Astro.props;
+interface Props { shelf?: Shelf; limit?: number; hideEmpty?: boolean; countHeading?: boolean }
+const { shelf, limit = 0, hideEmpty = false, countHeading = false } = Astro.props;
 const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
 ---
-<section class="my-6" data-shelf-list data-shelf={shelf ?? ''} data-limit={limit}>
-  <h2 class="mb-3 text-xl font-semibold">{heading}</h2>
+<section class="my-6" data-shelf-list data-shelf={shelf ?? ''} data-limit={limit} data-hide-empty={hideEmpty ? "1" : ""}>
+  <h2 class={countHeading ? "sr-only" : "mb-3 text-xl font-semibold"} data-heading>{countHeading ? "Books" : heading}</h2>
   <p data-status class="text-muted-foreground">Loading books...</p>
   <ul class="book-grid" data-books></ul>
 </section>
@@ -21,13 +21,14 @@ const heading = shelf ? SHELF_LABELS[shelf] : 'All books';
     load().then((rows) => {
       let mine = el.dataset.shelf ? rows.filter((r) => r.shelf === el.dataset.shelf) : rows;
       const lim = Number(el.dataset.limit); if (lim) mine = mine.slice(0, lim);
+      if (!mine.length && el.dataset.hideEmpty) { el.hidden = true; return; }
       status.textContent = mine.length ? '' : 'No books on this shelf yet.';
       for (const b of mine) {
         const li = document.createElement('li');
         const src = coverUrl(b);
-        const fallback = () => { const d = document.createElement('div'); d.className = 'cover-fallback'; d.setAttribute('aria-hidden', 'true'); d.textContent = b.title; return d; };
-        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; img.loading = 'lazy'; img.onerror = () => img.replaceWith(fallback()); li.append(img); } else li.append(fallback());
-        const t = document.createElement('p'); t.className = 'mt-1 font-medium'; t.textContent = b.title; li.append(t);
+        const fallback = () => { const d = document.createElement('div'); d.className = 'cover-fallback'; d.setAttribute('aria-hidden', 'true'); const t = document.createElement('span'); t.className = 'cf-title'; t.textContent = b.title; const au = document.createElement('span'); au.className = 'cf-author'; au.textContent = b.authors; d.append(t, au); return d; };
+        if (src) { const img = document.createElement('img'); img.src = src; img.alt = `Cover of ${b.title}`; img.loading = 'lazy'; img.width = 180; img.height = 270; img.onload = () => { if (img.naturalWidth < 2) img.replaceWith(fallback()); }; img.onerror = () => img.replaceWith(fallback()); li.append(img); } else li.append(fallback());
+        const t = document.createElement('p'); t.className = 'book-title'; t.textContent = b.title; t.title = b.title; li.append(t);
         const a = document.createElement('p'); a.className = 'text-sm text-muted-foreground'; a.textContent = b.authors; li.append(a);
         if (b.shelf === 'reading' && b.percent != null) { const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = `${Math.round(b.percent)}% read`; li.append(p); }
         ul.append(li);

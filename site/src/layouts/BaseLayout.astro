@@ -3,20 +3,24 @@ import '~/styles/global.css';
 import Base from '@chirag127/oriz-shell/BaseLayout.astro';
 import Footer from '@chirag127/oriz-shell/Footer.astro';
 import Header from '@chirag127/oriz-shell/Header.astro';
+import BooksSidebar from '~/components/BooksSidebar.astro';
 
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const nav = [
+  { label: 'Overview', href: `${B}/` },
   { label: 'Reading', href: `${B}/reading/` },
   { label: 'Want to read', href: `${B}/want-to-read/` },
   { label: 'Read', href: `${B}/read/` },
+  { label: 'Reader', href: `${B}/reader/` },
 ];
 ---
 
 <Base title={title} description={description} siteName="ORIZ Books" siteUrl="https://oriz.in" noindex={noindex}>
   <Header slot="header" name="ORIZ Books" homeHref={`${B}/`} section="Books" nav={nav} />
-  <div class="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6">
+  <BooksSidebar slot="sidebar" />
+  <div class="mx-auto w-full max-w-5xl">
     <slot />
   </div>
   <Footer slot="footer" name="ORIZ Books" blurb="What I am reading, and what is next." sectionTitle="Shelves" links={nav} more={[]} credit="Covers from Open Library." />

@@ -8,7 +8,7 @@ const browser = await chromium.launch({ channel: 'msedge' });
 let bad = 0;
 for (const url of process.argv.slice(2)) {
   const page = await browser.newPage();
-  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.goto(url, { waitUntil: 'load' });
   await page.addScriptTag({ content: axe });
   const r = await page.evaluate(async () => (await window.axe.run()).violations.map((v) => `${v.impact} ${v.id} (${v.nodes.length})`));
   console.log(`${url}: ${r.length} violations${r.length ? `\n  ${r.join('\n  ')}` : ''}`);

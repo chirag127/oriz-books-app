@@ -4,8 +4,8 @@ import ShelfList from '../components/ShelfList.astro';
 ---
 <Layout title="ORIZ Books" description="Books I am reading, want to read and have read.">
   <h1 class="text-3xl font-bold">Books</h1>
-  <p class="text-muted-foreground">My reading lists, synced from Hardcover.</p>
-  <ShelfList shelf="reading" />
-  <ShelfList shelf="want_to_read" limit={12} />
-  <ShelfList shelf="read" limit={12} />
+  <p class="mt-2 text-muted-foreground">My reading lists, synced from Hardcover.</p>
+  <ShelfList shelf="reading" hideEmpty />
+  <ShelfList shelf="want_to_read" limit={12} hideEmpty />
+  <ShelfList shelf="read" limit={12} hideEmpty />
 </Layout>

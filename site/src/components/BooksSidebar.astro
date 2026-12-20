@@ -1,0 +1,43 @@
+---
+const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const cur = Astro.url.pathname.replace(/\/?$/, '/');
+const groups = [
+  { label: 'Shelves', items: [
+    { label: 'Overview', href: `${B}/` },
+    { label: 'Reading', href: `${B}/reading/` },
+    { label: 'Want to read', href: `${B}/want-to-read/` },
+    { label: 'Read', href: `${B}/read/` },
+  ] },
+  { label: 'Tools', items: [{ label: 'Reader', href: `${B}/reader/` }] },
+];
+---
+<aside class="books-sidebar hidden w-60 shrink-0 border-r p-4 md:block">
+  <nav aria-label="Books">
+    <ul>
+      <li>
+        <a href={`${B}/`} class="sb-section">Books</a>
+        <ul>
+          {groups.map((g, i) => (
+            <li>
+              <button type="button" class="sb-group" aria-expanded="true" aria-controls={`sb-g${i}`}>{g.label}</button>
+              <ul id={`sb-g${i}`}>
+                {g.items.map((it) => (
+                  <li><a href={it.href} class="sb-page" aria-current={cur === it.href ? 'page' : undefined}>{it.label}</a></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</aside>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.sb-group')) {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !open;
+    });
+  }
+</script>

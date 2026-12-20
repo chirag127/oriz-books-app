@@ -1,6 +1,6 @@
 export function coverUrl(b: { cover_id?: number | null; isbn13?: string | null }, size: 'S' | 'M' | 'L' = 'M'): string | null {
   if (b.cover_id) return `https://covers.openlibrary.org/b/id/${b.cover_id}-${size}.jpg`;
-  if (b.isbn13) return `https://covers.openlibrary.org/b/isbn/${b.isbn13}-${size}.jpg?default=false`;
+  if (b.isbn13) return `https://covers.openlibrary.org/b/isbn/${b.isbn13}-${size}.jpg`;
   return null;
 }
 
