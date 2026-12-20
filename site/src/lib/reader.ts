@@ -1,11 +1,13 @@
 /** Browser reader: foliate-js for EPUB (vendored at /vendor/foliate-js), pdf.js for PDF. */
+import { authHeaders } from './auth-client';
+
 const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const FOLIATE = B + '/vendor/foliate-js/view.js';
 
 async function saveProgress(id: string, percent: number, locator: string | null, page?: number) {
   await fetch(`${B}/api/books/${id}/progress`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({ percent: Math.min(100, Math.max(0, percent)), locator, page, device: 'web' }),
   }).catch(() => undefined);
 }
@@ -16,10 +18,12 @@ export async function startReader() {
   const view = document.getElementById('reader-view')!;
   if (!id || !/^\d+$/.test(id)) return;
   status.textContent = 'Loading book...';
-  const res = await fetch(`${B}/api/books/${id}/file`);
+  const auth = await authHeaders();
+  const res = await fetch(`${B}/api/books/${id}/file`, { headers: auth });
+  if (res.status === 401 || res.status === 403) { status.innerHTML = `Only the owner can read here. <a class="underline" href="${B}/sign-in/">Sign in</a>.`; return; }
   if (!res.ok) { status.textContent = `Could not load the book (HTTP ${res.status}).`; return; }
   const blob = await res.blob();
-  const last = (await fetch(`${B}/api/books/${id}/progress`).then((r) => r.json()).catch(() => null)) as { locator?: string; page?: number } | null;
+  const last = (await fetch(`${B}/api/books/${id}/progress`, { headers: auth }).then((r) => r.json()).catch(() => null)) as { locator?: string; page?: number } | null;
   let timer = 0;
   const later = (f: () => void) => { clearTimeout(timer); timer = window.setTimeout(f, 1500); };
 

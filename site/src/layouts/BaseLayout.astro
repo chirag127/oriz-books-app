@@ -18,6 +18,8 @@ const nav = [
 ---
 
 <Base title={title} description={description} siteName="ORIZ Books" siteUrl="https://oriz.in" noindex={noindex}>
+  <link slot="head" rel="icon" type="image/svg+xml" href={`${B}/favicon.svg`} />
+  <link slot="head" rel="preconnect" href="https://covers.openlibrary.org" crossorigin />
   <Header slot="header" name="ORIZ Books" homeHref={`${B}/`} section="Books" nav={nav} />
   <BooksSidebar slot="sidebar" />
   <div class="mx-auto w-full max-w-5xl">

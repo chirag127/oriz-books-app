@@ -10,7 +10,7 @@ WebDAV for Moon+ Reader Pro and a KOReader kosync server. Both listen on the Tai
 4. `docker compose up -d`.
 5. Moon+ Reader Pro: Sync, WebDAV, `http://<TS_IP>:8080/`, your user and password. The phone must be on Tailscale.
 6. KOReader: Progress sync, custom server `http://<TS_IP>:7200`, register a user.
-7. Create a Cloudflare Access service token (Zero Trust, Access, Service Auth). Put its id and secret in `.env`. Add a Service Auth policy for it on the books app.
+7. Put the public Firebase web API key and the owner account's Firebase refresh token in `.env`. `sync.sh` trades the refresh token for a 1-hour ID token on each run. Keep `.env` private (chmod 600).
 8. `chmod +x sync.sh` and add the cron line from the top of `sync.sh`.
 
 Check that nothing listens on the public IP: `ss -ltnp | grep -E '8080|7200'` should show only the 100.x address.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clearJwksCache, verifyAccessJwt } from '../src/lib/access';
+import { coverLoading, EAGER_COVERS } from '../src/lib/covers';
 import { cleanIsbn, parseCsv, parseGoodreads } from '../src/lib/goodreads';
 import { authHeader, mapUserBook } from '../src/lib/hardcover';
 import { classifyUrl, isArchivePublicDomain, standardEbooksEpubUrl } from '../src/lib/legal-sources';
@@ -91,37 +91,13 @@ describe('legal sources', () => {
   });
 });
 
-describe('access jwt', () => {
-  const team = 'https://team.cloudflareaccess.com';
-  const aud = 'aud123';
-  const enc = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
-  async function setup(claims: Record<string, unknown>, kid = 'k1') {
-    const kp = (await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign', 'verify'])) as CryptoKeyPair;
-    const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1' };
-    const data = `${enc({ alg: 'RS256', kid })}.${enc(claims)}`;
-    const sig = Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(data))).toString('base64url');
-    const fetcher = (async () => new Response(JSON.stringify({ keys: [jwk] }))) as unknown as typeof fetch;
-    clearJwksCache();
-    return { token: `${data}.${sig}`, fetcher };
-  }
-  const good = { aud: [aud], iss: team, exp: 2_000_000_000, email: 'me@example.com' };
-  it('accepts a valid token', async () => {
-    const { token, fetcher } = await setup(good);
-    await expect(verifyAccessJwt(token, { teamDomain: team, aud }, fetcher, 1_900_000_000)).resolves.toMatchObject({ email: 'me@example.com' });
+describe('cover loading', () => {
+  it('loads the first covers eagerly so the top of the page is not blank', () => {
+    for (let i = 0; i < EAGER_COVERS; i++) expect(coverLoading(i).loading).toBe('eager');
+    expect(coverLoading(0).fetchPriority).toBe('high');
+    expect(EAGER_COVERS).toBeGreaterThanOrEqual(6);
   });
-  it('rejects wrong audience, expiry, issuer, tamper, missing', async () => {
-    const cfg = { teamDomain: team, aud };
-    let s = await setup({ ...good, aud: ['other'] });
-    await expect(verifyAccessJwt(s.token, cfg, s.fetcher, 1_900_000_000)).rejects.toThrow('bad audience');
-    s = await setup({ ...good, exp: 10 });
-    await expect(verifyAccessJwt(s.token, cfg, s.fetcher, 1_900_000_000)).rejects.toThrow('expired');
-    s = await setup({ ...good, iss: 'https://evil.example' });
-    await expect(verifyAccessJwt(s.token, cfg, s.fetcher, 1_900_000_000)).rejects.toThrow('bad issuer');
-    s = await setup(good);
-    const [h, , sig] = s.token.split('.');
-    await expect(verifyAccessJwt(`${h}.${enc({ ...good, email: 'x' })}.${sig}`, cfg, s.fetcher, 1_900_000_000)).rejects.toThrow('bad signature');
-    s = await setup(good, 'k2');
-    await expect(verifyAccessJwt(s.token, cfg, s.fetcher, 1_900_000_000)).rejects.toThrow('unknown key');
-    await expect(verifyAccessJwt(null, cfg, s.fetcher)).rejects.toThrow('missing token');
+  it('keeps covers below the fold lazy', () => {
+    expect(coverLoading(EAGER_COVERS)).toEqual({ loading: 'lazy', fetchPriority: 'auto' });
   });
 });

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Books",
+  "path": "/books/",
+  "category": "books",
+  "description": "What I am reading, want to read and have read, synced from Hardcover. The reader is private.",
+  "status": "live",
+  "icon": "book",
+  "items": [
+    { "name": "reading", "path": "/books/reading/", "status": "live" },
+    { "name": "want to read", "path": "/books/want-to-read/", "status": "live" },
+    { "name": "read", "path": "/books/read/", "status": "live" }
+  ]
+}

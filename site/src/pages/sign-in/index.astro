@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/BaseLayout.astro';
+// Empty site key: the Turnstile script is not loaded and the Worker skips the check (TURNSTILE_SECRET unset).
+const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+---
+<Layout title="Sign in | ORIZ Books" description="Owner sign-in for the private reader." noindex>
+  <h1 class="text-2xl font-bold">Sign in</h1>
+  <p class="mt-2 text-muted-foreground">Only the owner can open the reader and change shelves.</p>
+  <form id="signin" class="mt-6 grid max-w-sm gap-4" data-sitekey={siteKey}>
+    {siteKey && <div id="ts-widget" class="min-h-[65px]"></div>}
+    <button id="signin-go" type="submit" class="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-50">Sign in with Google</button>
+    <button id="signout" type="button" hidden class="rounded-md border px-4 py-2">Sign out</button>
+  </form>
+  <p id="signin-status" role="status" class="mt-4"></p>
+</Layout>
+<script>
+  import { completeGoogleRedirect, getIdToken, onUserChanged, signInWithGoogle, signOut } from '@chirag127/auth';
+  import { firebaseConfig } from '../../lib/auth-client';
+
+  type Turnstile = { render(el: string | HTMLElement, o: Record<string, unknown>): string; reset(id?: string): void };
+  const w = window as Window & { turnstile?: Turnstile };
+  const B = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const form = document.getElementById('signin') as HTMLFormElement;
+  const go = document.getElementById('signin-go') as HTMLButtonElement;
+  const out = document.getElementById('signout') as HTMLButtonElement;
+  const status = document.getElementById('signin-status')!;
+  const siteKey = form.dataset.sitekey ?? '';
+  let captcha = '';
+  let widget: string | undefined;
+
+  function loadTurnstile(): Promise<Turnstile> {
+    return new Promise((resolve, reject) => {
+      // Do not name an element id="turnstile": window.turnstile would then point at that element.
+      if (typeof w.turnstile?.render === 'function') return resolve(w.turnstile);
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = () => (typeof w.turnstile?.render === 'function' ? resolve(w.turnstile) : reject(new Error('Turnstile did not load')));
+      s.onerror = () => reject(new Error('Turnstile did not load'));
+      document.head.append(s);
+    });
+  }
+
+  /** Server check: Turnstile token plus the Firebase ID token. The Worker answers 200 only for the owner. */
+  async function check() {
+    const token = await getIdToken(true);
+    if (!token) return;
+    if (siteKey && !captcha) { status.textContent = 'Signed in. Complete the check above to confirm access.'; return; }
+    const res = await fetch(`${B}/api/auth/session`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ turnstileToken: captcha }),
+    });
+    captcha = '';
+    if (widget !== undefined) w.turnstile?.reset(widget);
+    if (res.ok) status.innerHTML = `Signed in as the owner. <a class="underline" href="${B}/reader/">Open the reader</a>.`;
+    else if (res.status === 403) status.textContent = 'This account is not allowed here, or the check failed. Try again.';
+    else status.textContent = `Sign-in check failed (HTTP ${res.status}).`;
+  }
+
+  if (!firebaseConfig) {
+    go.disabled = true;
+    status.textContent = 'Sign-in is not set up on this build.';
+  } else {
+    if (siteKey) {
+      go.disabled = true;
+      loadTurnstile().then((t) => {
+        widget = t.render('#ts-widget', {
+          sitekey: siteKey,
+          theme: 'auto',
+          callback: (v: string) => { captcha = v; go.disabled = false; void check(); },
+          'expired-callback': () => { captcha = ''; go.disabled = true; },
+          'error-callback': () => { status.textContent = 'The bot check failed to load. Reload the page.'; },
+        });
+      }, (e: Error) => { status.textContent = e.message; });
+    }
+    void completeGoogleRedirect().catch((e: Error) => { status.textContent = e.message; });
+    onUserChanged((u) => { out.hidden = !u; if (u) void check(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (siteKey && !captcha) { status.textContent = 'Complete the check first.'; return; }
+      try { if (await signInWithGoogle()) await check(); } catch (err) { status.textContent = (err as Error).message; }
+    });
+    out.addEventListener('click', async () => { await signOut(); status.textContent = 'Signed out.'; });
+  }
+</script>

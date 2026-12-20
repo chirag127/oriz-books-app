@@ -1,31 +1,58 @@
-import { verifyAccessJwt } from '../src/lib/access';
+import { isOwner, verifyFirebaseIdToken } from '../src/lib/firebase-token';
 import { fetchLibrary } from '../src/lib/hardcover';
 import { searchOpenLibrary } from '../src/lib/openlibrary';
 import { classifyUrl, formatFromName, gutenbergEpubUrl, isArchivePublicDomain, standardEbooksEpubUrl } from '../src/lib/legal-sources';
 import { isShelf, moveToShelf, shelfForProgress, type Shelf, type ShelfState } from '../src/lib/shelves';
+import { verifyTurnstile } from '../src/lib/turnstile';
 
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
-  ACCESS_TEAM_DOMAIN: string;
-  ACCESS_AUD: string;
   LIBRARY_REPO: string;
+  /** Firebase project whose ID tokens are accepted (public value). */
+  FIREBASE_PROJECT_ID: string;
+  /** The only account allowed on private routes. Set one or both as Worker secrets; never commit them. */
+  OWNER_EMAIL?: string;
+  OWNER_UID?: string;
+  /** Turnstile secret for the sign-in check. Unset means the check is off (the widget is not loaded either). */
+  TURNSTILE_SECRET?: string;
   HARDCOVER_TOKEN?: string;
   GITHUB_TOKEN?: string;
-  DEV_SKIP_ACCESS?: string;
+  /** Local only: skip the owner check on localhost. Never set in production. */
+  DEV_SKIP_AUTH?: string;
 }
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
-async function requireAccess(req: Request, env: Env): Promise<Response | null> {
-  if (env.DEV_SKIP_ACCESS === '1' && new URL(req.url).hostname === 'localhost') return null;
+/** 401 when the Firebase ID token is missing or invalid, 403 when it belongs to someone other than the owner. */
+async function requireOwner(req: Request, env: Env): Promise<Response | null> {
+  const host = new URL(req.url).hostname;
+  if (env.DEV_SKIP_AUTH === '1' && (host === 'localhost' || host === '127.0.0.1')) return null;
+  if (!env.FIREBASE_PROJECT_ID) return json({ error: 'server-misconfigured', detail: 'FIREBASE_PROJECT_ID is not set' }, 500);
+  const m = /^Bearer\s+(\S+)$/i.exec(req.headers.get('authorization') ?? '');
+  let claims;
   try {
-    await verifyAccessJwt(req.headers.get('cf-access-jwt-assertion'), { teamDomain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD });
-    return null;
+    claims = await verifyFirebaseIdToken(m?.[1], env.FIREBASE_PROJECT_ID);
   } catch (e) {
-    return json({ error: 'unauthorized', detail: (e as Error).message }, 403);
+    return json({ error: 'unauthorized', detail: (e as Error).message }, 401);
   }
+  if (!isOwner(claims, { email: env.OWNER_EMAIL, uid: env.OWNER_UID })) return json({ error: 'forbidden', detail: 'not the owner' }, 403);
+  return null;
+}
+
+/** Sign-in form check: Turnstile first (when TURNSTILE_SECRET is set), then the owner token. */
+async function signInCheck(req: Request, env: Env): Promise<Response> {
+  let turnstile: 'verified' | 'off' = 'off';
+  if (env.TURNSTILE_SECRET) {
+    const body = (await req.json().catch(() => ({}))) as { turnstileToken?: unknown };
+    const ok = await verifyTurnstile(body.turnstileToken, env.TURNSTILE_SECRET, { remoteip: req.headers.get('cf-connecting-ip') ?? undefined });
+    if (!ok) return json({ error: 'captcha-failed' }, 403);
+    turnstile = 'verified';
+  }
+  const denied = await requireOwner(req, env);
+  if (denied) return denied;
+  return json({ owner: true, turnstile });
 }
 
 async function currentShelf(env: Env, bookId: number): Promise<ShelfState | null> {
@@ -119,8 +146,10 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
   }
   if (m === 'GET' && p === '/api/health') return json({ ok: true });
 
+  if (m === 'POST' && p === '/api/auth/session') return signInCheck(req, env);
+
   // Everything else is private.
-  const denied = await requireAccess(req, env);
+  const denied = await requireOwner(req, env);
   if (denied) return denied;
 
   if (m === 'GET' && p === '/api/lookup') return json({ results: await searchOpenLibrary(url.searchParams.get('q') ?? '') });
@@ -189,7 +218,8 @@ async function api(req: Request, env: Env, url: URL): Promise<Response> {
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
-    if (url.pathname === '/books/api' || url.pathname.startsWith('/books/api/')) {
+    // The site is served under /books for now; /api is accepted too so the Worker also works at a domain root.
+    if (/^(\/books)?\/api(\/|$)/.test(url.pathname)) {
       try { return await api(req, env, url); } catch (e) { return json({ error: (e as Error).message }, 500); }
     }
     return env.ASSETS.fetch(req);

@@ -1,5 +1,11 @@
 # Copy to .dev.vars for local dev. Never commit .dev.vars.
 HARDCOVER_TOKEN=
 GITHUB_TOKEN=
-# Local only: skip the Access check. Never set in production.
-DEV_SKIP_ACCESS=1
+# Owner check for private routes. Set at least one. Placeholders only; real values go in Worker secrets.
+OWNER_EMAIL=owner@example.com
+OWNER_UID=
+# Turnstile secret for the sign-in check. This is Cloudflare's always-pass test secret; pair it with the
+# test site key PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA at build time. Empty turns the check off.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Local only: skip the owner check on localhost. Never set in production.
+DEV_SKIP_AUTH=1

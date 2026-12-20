@@ -16,9 +16,11 @@
     { "binding": "DB", "database_name": "oriz-books", "database_id": "96854961-551a-43fc-b9ee-3872149f1351", "migrations_dir": "migrations" }
   ],
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
-    "ACCESS_AUD": "",
-    "LIBRARY_REPO": "chirag127/oriz-books-library"
+    "LIBRARY_REPO": "chirag127/oriz-books-library",
+    // Public Firebase project id (shared oriz.in project). Private routes accept only its ID tokens.
+    "FIREBASE_PROJECT_ID": "oriz-app"
+    // Secrets (wrangler secret put, never here): OWNER_EMAIL and/or OWNER_UID, TURNSTILE_SECRET,
+    // HARDCOVER_TOKEN, GITHUB_TOKEN.
   },
   // Hardcover sync every 6 hours.
   "triggers": { "crons": ["17 */6 * * *"] },
