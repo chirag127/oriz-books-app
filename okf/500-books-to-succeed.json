@@ -1,0 +1,3002 @@
+[
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The 7 Habits of Highly Effective People",
+    "author": "Stephen R. Covey",
+    "year": 1989,
+    "public_domain": false
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "year": 1936,
+    "public_domain": false
+  },
+  {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "year": 1937,
+    "public_domain": false
+  },
+  {
+    "title": "Man's Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "year": 1946,
+    "public_domain": false
+  },
+  {
+    "title": "The Power of Habit",
+    "author": "Charles Duhigg",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Mindset",
+    "author": "Carol S. Dweck",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The Intelligent Investor",
+    "author": "Benjamin Graham",
+    "year": 1949,
+    "public_domain": false
+  },
+  {
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "year": 180,
+    "public_domain": true
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "year": 1988,
+    "public_domain": false
+  },
+  {
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Grit",
+    "author": "Angela Duckworth",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Getting Things Done",
+    "author": "David Allen",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The 4-Hour Workweek",
+    "author": "Timothy Ferriss",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Essentialism",
+    "author": "Greg McKeown",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Influence",
+    "author": "Robert B. Cialdini",
+    "year": 1984,
+    "public_domain": false
+  },
+  {
+    "title": "Start with Why",
+    "author": "Simon Sinek",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "Zero to One",
+    "author": "Peter Thiel",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Good to Great",
+    "author": "Jim Collins",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Hard Thing About Hard Things",
+    "author": "Ben Horowitz",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Never Split the Difference",
+    "author": "Chris Voss",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Shoe Dog",
+    "author": "Phil Knight",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Steve Jobs",
+    "author": "Walter Isaacson",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Elon Musk",
+    "author": "Walter Isaacson",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "The Autobiography of Benjamin Franklin",
+    "author": "Benjamin Franklin",
+    "year": 1791,
+    "public_domain": true
+  },
+  {
+    "title": "Can't Hurt Me",
+    "author": "David Goggins",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Ego Is the Enemy",
+    "author": "Ryan Holiday",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "The Obstacle Is the Way",
+    "author": "Ryan Holiday",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Stillness Is the Key",
+    "author": "Ryan Holiday",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Discipline Is Destiny",
+    "author": "Ryan Holiday",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "Courage Is Calling",
+    "author": "Ryan Holiday",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Letters from a Stoic",
+    "author": "Seneca",
+    "year": 65,
+    "public_domain": true
+  },
+  {
+    "title": "Discourses",
+    "author": "Epictetus",
+    "year": 108,
+    "public_domain": true
+  },
+  {
+    "title": "Enchiridion",
+    "author": "Epictetus",
+    "year": 125,
+    "public_domain": true
+  },
+  {
+    "title": "The Art of War",
+    "author": "Sun Tzu",
+    "year": -500,
+    "public_domain": true
+  },
+  {
+    "title": "The Prince",
+    "author": "Niccolo Machiavelli",
+    "year": 1532,
+    "public_domain": true
+  },
+  {
+    "title": "Tao Te Ching",
+    "author": "Lao Tzu",
+    "year": -400,
+    "public_domain": true
+  },
+  {
+    "title": "The Republic",
+    "author": "Plato",
+    "year": -375,
+    "public_domain": true
+  },
+  {
+    "title": "Nicomachean Ethics",
+    "author": "Aristotle",
+    "year": -340,
+    "public_domain": true
+  },
+  {
+    "title": "Beyond Good and Evil",
+    "author": "Friedrich Nietzsche",
+    "year": 1886,
+    "public_domain": true
+  },
+  {
+    "title": "Thus Spoke Zarathustra",
+    "author": "Friedrich Nietzsche",
+    "year": 1883,
+    "public_domain": true
+  },
+  {
+    "title": "The Bhagavad Gita",
+    "author": "Vyasa",
+    "year": -200,
+    "public_domain": true
+  },
+  {
+    "title": "The Dhammapada",
+    "author": "Buddha",
+    "year": -300,
+    "public_domain": true
+  },
+  {
+    "title": "Self-Reliance",
+    "author": "Ralph Waldo Emerson",
+    "year": 1841,
+    "public_domain": true
+  },
+  {
+    "title": "Walden",
+    "author": "Henry David Thoreau",
+    "year": 1854,
+    "public_domain": true
+  },
+  {
+    "title": "As a Man Thinketh",
+    "author": "James Allen",
+    "year": 1903,
+    "public_domain": true
+  },
+  {
+    "title": "The Science of Getting Rich",
+    "author": "Wallace D. Wattles",
+    "year": 1910,
+    "public_domain": true
+  },
+  {
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "year": 1926,
+    "public_domain": true
+  },
+  {
+    "title": "Acres of Diamonds",
+    "author": "Russell H. Conwell",
+    "year": 1890,
+    "public_domain": true
+  },
+  {
+    "title": "Self-Help",
+    "author": "Samuel Smiles",
+    "year": 1859,
+    "public_domain": true
+  },
+  {
+    "title": "The Power of Positive Thinking",
+    "author": "Norman Vincent Peale",
+    "year": 1952,
+    "public_domain": false
+  },
+  {
+    "title": "The Magic of Thinking Big",
+    "author": "David J. Schwartz",
+    "year": 1959,
+    "public_domain": false
+  },
+  {
+    "title": "Psycho-Cybernetics",
+    "author": "Maxwell Maltz",
+    "year": 1960,
+    "public_domain": false
+  },
+  {
+    "title": "The Greatest Salesman in the World",
+    "author": "Og Mandino",
+    "year": 1968,
+    "public_domain": false
+  },
+  {
+    "title": "How to Stop Worrying and Start Living",
+    "author": "Dale Carnegie",
+    "year": 1948,
+    "public_domain": false
+  },
+  {
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "A New Earth",
+    "author": "Eckhart Tolle",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "The Four Agreements",
+    "author": "Don Miguel Ruiz",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The Untethered Soul",
+    "author": "Michael A. Singer",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "The Surrender Experiment",
+    "author": "Michael A. Singer",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "Awaken the Giant Within",
+    "author": "Tony Robbins",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "Unlimited Power",
+    "author": "Tony Robbins",
+    "year": 1986,
+    "public_domain": false
+  },
+  {
+    "title": "Money: Master the Game",
+    "author": "Tony Robbins",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Miracle Morning",
+    "author": "Hal Elrod",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The 5 Second Rule",
+    "author": "Mel Robbins",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "The Let Them Theory",
+    "author": "Mel Robbins",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "Eat That Frog!",
+    "author": "Brian Tracy",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "Maximum Achievement",
+    "author": "Brian Tracy",
+    "year": 1993,
+    "public_domain": false
+  },
+  {
+    "title": "The Compound Effect",
+    "author": "Darren Hardy",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "The Slight Edge",
+    "author": "Jeff Olson",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "The ONE Thing",
+    "author": "Gary Keller",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Indistractable",
+    "author": "Nir Eyal",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Hooked",
+    "author": "Nir Eyal",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Make Time",
+    "author": "Jake Knapp",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Four Thousand Weeks",
+    "author": "Oliver Burkeman",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "The Antidote",
+    "author": "Oliver Burkeman",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Digital Minimalism",
+    "author": "Cal Newport",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "So Good They Can't Ignore You",
+    "author": "Cal Newport",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Slow Productivity",
+    "author": "Cal Newport",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "A World Without Email",
+    "author": "Cal Newport",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Hyperfocus",
+    "author": "Chris Bailey",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The Productivity Project",
+    "author": "Chris Bailey",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Tiny Habits",
+    "author": "BJ Fogg",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Better Than Before",
+    "author": "Gretchen Rubin",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "The Happiness Project",
+    "author": "Gretchen Rubin",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Four Tendencies",
+    "author": "Gretchen Rubin",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Willpower",
+    "author": "Roy F. Baumeister",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "The Willpower Instinct",
+    "author": "Kelly McGonigal",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "The Upside of Stress",
+    "author": "Kelly McGonigal",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "Drive",
+    "author": "Daniel H. Pink",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "When",
+    "author": "Daniel H. Pink",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "To Sell Is Human",
+    "author": "Daniel H. Pink",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "A Whole New Mind",
+    "author": "Daniel H. Pink",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "The Power of Regret",
+    "author": "Daniel H. Pink",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "Flow",
+    "author": "Mihaly Csikszentmihalyi",
+    "year": 1990,
+    "public_domain": false
+  },
+  {
+    "title": "Peak",
+    "author": "Anders Ericsson",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Outliers",
+    "author": "Malcolm Gladwell",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "The Tipping Point",
+    "author": "Malcolm Gladwell",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "Blink",
+    "author": "Malcolm Gladwell",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "David and Goliath",
+    "author": "Malcolm Gladwell",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Talking to Strangers",
+    "author": "Malcolm Gladwell",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Talent Is Overrated",
+    "author": "Geoff Colvin",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "The Talent Code",
+    "author": "Daniel Coyle",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Culture Code",
+    "author": "Daniel Coyle",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Range",
+    "author": "David Epstein",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "The Sports Gene",
+    "author": "David Epstein",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Mastery",
+    "author": "Robert Greene",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The 48 Laws of Power",
+    "author": "Robert Greene",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "The 33 Strategies of War",
+    "author": "Robert Greene",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "The Laws of Human Nature",
+    "author": "Robert Greene",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The Art of Seduction",
+    "author": "Robert Greene",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Daily Stoic",
+    "author": "Ryan Holiday",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Quiet",
+    "author": "Susan Cain",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Bittersweet",
+    "author": "Susan Cain",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "Daring Greatly",
+    "author": "Brene Brown",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The Gifts of Imperfection",
+    "author": "Brene Brown",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Rising Strong",
+    "author": "Brene Brown",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "Dare to Lead",
+    "author": "Brene Brown",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Atlas of the Heart",
+    "author": "Brene Brown",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Emotional Intelligence",
+    "author": "Daniel Goleman",
+    "year": 1995,
+    "public_domain": false
+  },
+  {
+    "title": "Focus",
+    "author": "Daniel Goleman",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Primal Leadership",
+    "author": "Daniel Goleman",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Predictably Irrational",
+    "author": "Dan Ariely",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "The Upside of Irrationality",
+    "author": "Dan Ariely",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Nudge",
+    "author": "Richard H. Thaler",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "Misbehaving",
+    "author": "Richard H. Thaler",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "Stumbling on Happiness",
+    "author": "Daniel Gilbert",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "The Happiness Hypothesis",
+    "author": "Jonathan Haidt",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "The Righteous Mind",
+    "author": "Jonathan Haidt",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The Anxious Generation",
+    "author": "Jonathan Haidt",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "The Coddling of the American Mind",
+    "author": "Greg Lukianoff",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Authentic Happiness",
+    "author": "Martin E. P. Seligman",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Learned Optimism",
+    "author": "Martin E. P. Seligman",
+    "year": 1990,
+    "public_domain": false
+  },
+  {
+    "title": "Flourish",
+    "author": "Martin E. P. Seligman",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "The How of Happiness",
+    "author": "Sonja Lyubomirsky",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "The Happiness Advantage",
+    "author": "Shawn Achor",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "The Art of Happiness",
+    "author": "Dalai Lama",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "The Book of Joy",
+    "author": "Dalai Lama",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Ikigai",
+    "author": "Hector Garcia",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "The Courage to Be Disliked",
+    "author": "Ichiro Kishimi",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Courage to Be Happy",
+    "author": "Ichiro Kishimi",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Who Moved My Cheese?",
+    "author": "Spencer Johnson",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "The One Minute Manager",
+    "author": "Kenneth Blanchard",
+    "year": 1982,
+    "public_domain": false
+  },
+  {
+    "title": "The Monk Who Sold His Ferrari",
+    "author": "Robin Sharma",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The 5AM Club",
+    "author": "Robin Sharma",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The Leader Who Had No Title",
+    "author": "Robin Sharma",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Think Like a Monk",
+    "author": "Jay Shetty",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "The Mountain Is You",
+    "author": "Brianna Wiest",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "101 Essays That Will Change the Way You Think",
+    "author": "Brianna Wiest",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Make Your Bed",
+    "author": "William H. McRaven",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Extreme Ownership",
+    "author": "Jocko Willink",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "Discipline Equals Freedom",
+    "author": "Jocko Willink",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "The Dichotomy of Leadership",
+    "author": "Jocko Willink",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Leaders Eat Last",
+    "author": "Simon Sinek",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Infinite Game",
+    "author": "Simon Sinek",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Find Your Why",
+    "author": "Simon Sinek",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Turn the Ship Around!",
+    "author": "L. David Marquet",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The 21 Irrefutable Laws of Leadership",
+    "author": "John C. Maxwell",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "The 5 Levels of Leadership",
+    "author": "John C. Maxwell",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "How to Win Friends and Influence People in the Digital Age",
+    "author": "Dale Carnegie & Associates",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "The Five Dysfunctions of a Team",
+    "author": "Patrick Lencioni",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "The Advantage",
+    "author": "Patrick Lencioni",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The Ideal Team Player",
+    "author": "Patrick Lencioni",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Radical Candor",
+    "author": "Kim Scott",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "High Output Management",
+    "author": "Andrew S. Grove",
+    "year": 1983,
+    "public_domain": false
+  },
+  {
+    "title": "Only the Paranoid Survive",
+    "author": "Andrew S. Grove",
+    "year": 1996,
+    "public_domain": false
+  },
+  {
+    "title": "The Effective Executive",
+    "author": "Peter F. Drucker",
+    "year": 1967,
+    "public_domain": false
+  },
+  {
+    "title": "Managing Oneself",
+    "author": "Peter F. Drucker",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "The Practice of Management",
+    "author": "Peter F. Drucker",
+    "year": 1954,
+    "public_domain": false
+  },
+  {
+    "title": "First, Break All the Rules",
+    "author": "Marcus Buckingham",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "StrengthsFinder 2.0",
+    "author": "Tom Rath",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Multipliers",
+    "author": "Liz Wiseman",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "The Making of a Manager",
+    "author": "Julie Zhuo",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "An Elegant Puzzle",
+    "author": "Will Larson",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "The Manager's Path",
+    "author": "Camille Fournier",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Measure What Matters",
+    "author": "John Doerr",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Principles",
+    "author": "Ray Dalio",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Built to Last",
+    "author": "Jim Collins",
+    "year": 1994,
+    "public_domain": false
+  },
+  {
+    "title": "Great by Choice",
+    "author": "Jim Collins",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "How the Mighty Fall",
+    "author": "Jim Collins",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Innovator's Dilemma",
+    "author": "Clayton M. Christensen",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "How Will You Measure Your Life?",
+    "author": "Clayton M. Christensen",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Competing Against Luck",
+    "author": "Clayton M. Christensen",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Blue Ocean Strategy",
+    "author": "W. Chan Kim",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Competitive Strategy",
+    "author": "Michael E. Porter",
+    "year": 1980,
+    "public_domain": false
+  },
+  {
+    "title": "Good Strategy Bad Strategy",
+    "author": "Richard P. Rumelt",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Playing to Win",
+    "author": "A. G. Lafley",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The E-Myth Revisited",
+    "author": "Michael E. Gerber",
+    "year": 1995,
+    "public_domain": false
+  },
+  {
+    "title": "The $100 Startup",
+    "author": "Chris Guillebeau",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Rework",
+    "author": "Jason Fried",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "It Doesn't Have to Be Crazy at Work",
+    "author": "Jason Fried",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Remote",
+    "author": "Jason Fried",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Mom Test",
+    "author": "Rob Fitzpatrick",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Traction",
+    "author": "Gabriel Weinberg",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Crossing the Chasm",
+    "author": "Geoffrey A. Moore",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "The Startup Owner's Manual",
+    "author": "Steve Blank",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "The Four Steps to the Epiphany",
+    "author": "Steve Blank",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Founders at Work",
+    "author": "Jessica Livingston",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Hackers & Painters",
+    "author": "Paul Graham",
+    "year": 2004,
+    "public_domain": false
+  },
+  {
+    "title": "The Almanack of Naval Ravikant",
+    "author": "Eric Jorgenson",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Poor Charlie's Almanack",
+    "author": "Charles T. Munger",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "The Snowball",
+    "author": "Alice Schroeder",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "The Essays of Warren Buffett",
+    "author": "Warren Buffett",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "Buffett: The Making of an American Capitalist",
+    "author": "Roger Lowenstein",
+    "year": 1995,
+    "public_domain": false
+  },
+  {
+    "title": "Security Analysis",
+    "author": "Benjamin Graham",
+    "year": 1934,
+    "public_domain": false
+  },
+  {
+    "title": "Common Stocks and Uncommon Profits",
+    "author": "Philip A. Fisher",
+    "year": 1958,
+    "public_domain": false
+  },
+  {
+    "title": "One Up On Wall Street",
+    "author": "Peter Lynch",
+    "year": 1989,
+    "public_domain": false
+  },
+  {
+    "title": "Beating the Street",
+    "author": "Peter Lynch",
+    "year": 1993,
+    "public_domain": false
+  },
+  {
+    "title": "A Random Walk Down Wall Street",
+    "author": "Burton G. Malkiel",
+    "year": 1973,
+    "public_domain": false
+  },
+  {
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Common Sense on Mutual Funds",
+    "author": "John C. Bogle",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "The Bogleheads' Guide to Investing",
+    "author": "Taylor Larimore",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "The Simple Path to Wealth",
+    "author": "J. L. Collins",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "I Will Teach You to Be Rich",
+    "author": "Ramit Sethi",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "Your Money or Your Life",
+    "author": "Vicki Robin",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "The Total Money Makeover",
+    "author": "Dave Ramsey",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "The Millionaire Next Door",
+    "author": "Thomas J. Stanley",
+    "year": 1996,
+    "public_domain": false
+  },
+  {
+    "title": "The Millionaire Mind",
+    "author": "Thomas J. Stanley",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "Die with Zero",
+    "author": "Bill Perkins",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "The Automatic Millionaire",
+    "author": "David Bach",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "Secrets of the Millionaire Mind",
+    "author": "T. Harv Eker",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Cashflow Quadrant",
+    "author": "Robert T. Kiyosaki",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "The Most Important Thing",
+    "author": "Howard Marks",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Mastering the Market Cycle",
+    "author": "Howard Marks",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Margin of Safety",
+    "author": "Seth A. Klarman",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "The Little Book That Still Beats the Market",
+    "author": "Joel Greenblatt",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "You Can Be a Stock Market Genius",
+    "author": "Joel Greenblatt",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The Outsiders",
+    "author": "William N. Thorndike",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Reminiscences of a Stock Operator",
+    "author": "Edwin Lefevre",
+    "year": 1923,
+    "public_domain": true
+  },
+  {
+    "title": "Market Wizards",
+    "author": "Jack D. Schwager",
+    "year": 1989,
+    "public_domain": false
+  },
+  {
+    "title": "Fooled by Randomness",
+    "author": "Nassim Nicholas Taleb",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Black Swan",
+    "author": "Nassim Nicholas Taleb",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Antifragile",
+    "author": "Nassim Nicholas Taleb",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Skin in the Game",
+    "author": "Nassim Nicholas Taleb",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Against the Gods",
+    "author": "Peter L. Bernstein",
+    "year": 1996,
+    "public_domain": false
+  },
+  {
+    "title": "Extraordinary Popular Delusions and the Madness of Crowds",
+    "author": "Charles Mackay",
+    "year": 1841,
+    "public_domain": true
+  },
+  {
+    "title": "Same as Ever",
+    "author": "Morgan Housel",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "The Art of Spending Money",
+    "author": "Morgan Housel",
+    "year": 2025,
+    "public_domain": false
+  },
+  {
+    "title": "Just Keep Buying",
+    "author": "Nick Maggiulli",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "The Wealthy Barber",
+    "author": "David Chilton",
+    "year": 1989,
+    "public_domain": false
+  },
+  {
+    "title": "The Barefoot Investor",
+    "author": "Scott Pape",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Broke Millennial",
+    "author": "Erin Lowry",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "The Intelligent Asset Allocator",
+    "author": "William J. Bernstein",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "The Four Pillars of Investing",
+    "author": "William J. Bernstein",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Thinking in Bets",
+    "author": "Annie Duke",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Quit",
+    "author": "Annie Duke",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "Superforecasting",
+    "author": "Philip E. Tetlock",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "The Signal and the Noise",
+    "author": "Nate Silver",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Poor Economics",
+    "author": "Abhijit V. Banerjee",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Freakonomics",
+    "author": "Steven D. Levitt",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "The Undercover Economist",
+    "author": "Tim Harford",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Basic Economics",
+    "author": "Thomas Sowell",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "Economics in One Lesson",
+    "author": "Henry Hazlitt",
+    "year": 1946,
+    "public_domain": false
+  },
+  {
+    "title": "The Wealth of Nations",
+    "author": "Adam Smith",
+    "year": 1776,
+    "public_domain": true
+  },
+  {
+    "title": "The Theory of Moral Sentiments",
+    "author": "Adam Smith",
+    "year": 1759,
+    "public_domain": true
+  },
+  {
+    "title": "Capital in the Twenty-First Century",
+    "author": "Thomas Piketty",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Guns, Germs, and Steel",
+    "author": "Jared Diamond",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "Homo Deus",
+    "author": "Yuval Noah Harari",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "21 Lessons for the 21st Century",
+    "author": "Yuval Noah Harari",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Nexus",
+    "author": "Yuval Noah Harari",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "Factfulness",
+    "author": "Hans Rosling",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Enlightenment Now",
+    "author": "Steven Pinker",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The Better Angels of Our Nature",
+    "author": "Steven Pinker",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Rationality",
+    "author": "Steven Pinker",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "The Blank Slate",
+    "author": "Steven Pinker",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Humankind",
+    "author": "Rutger Bregman",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Utopia for Realists",
+    "author": "Rutger Bregman",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Selfish Gene",
+    "author": "Richard Dawkins",
+    "year": 1976,
+    "public_domain": false
+  },
+  {
+    "title": "A Short History of Nearly Everything",
+    "author": "Bill Bryson",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "Behave",
+    "author": "Robert M. Sapolsky",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Why Zebras Don't Get Ulcers",
+    "author": "Robert M. Sapolsky",
+    "year": 1994,
+    "public_domain": false
+  },
+  {
+    "title": "Determined",
+    "author": "Robert M. Sapolsky",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "The Body Keeps the Score",
+    "author": "Bessel van der Kolk",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Why We Sleep",
+    "author": "Matthew Walker",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Outlive",
+    "author": "Peter Attia",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "Lifespan",
+    "author": "David A. Sinclair",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Breath",
+    "author": "James Nestor",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Spark",
+    "author": "John J. Ratey",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "How Not to Die",
+    "author": "Michael Greger",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "In Defense of Food",
+    "author": "Michael Pollan",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "The Omnivore's Dilemma",
+    "author": "Michael Pollan",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "Born to Run",
+    "author": "Christopher McDougall",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Blue Zones",
+    "author": "Dan Buettner",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "Dopamine Nation",
+    "author": "Anna Lembke",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Lost Connections",
+    "author": "Johann Hari",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Stolen Focus",
+    "author": "Johann Hari",
+    "year": 2022,
+    "public_domain": false
+  },
+  {
+    "title": "Feeling Good",
+    "author": "David D. Burns",
+    "year": 1980,
+    "public_domain": false
+  },
+  {
+    "title": "Man and His Symbols",
+    "author": "Carl G. Jung",
+    "year": 1964,
+    "public_domain": false
+  },
+  {
+    "title": "Modern Man in Search of a Soul",
+    "author": "Carl G. Jung",
+    "year": 1933,
+    "public_domain": false
+  },
+  {
+    "title": "The Interpretation of Dreams",
+    "author": "Sigmund Freud",
+    "year": 1899,
+    "public_domain": true
+  },
+  {
+    "title": "The Art of Loving",
+    "author": "Erich Fromm",
+    "year": 1956,
+    "public_domain": false
+  },
+  {
+    "title": "Escape from Freedom",
+    "author": "Erich Fromm",
+    "year": 1941,
+    "public_domain": false
+  },
+  {
+    "title": "To Have or to Be?",
+    "author": "Erich Fromm",
+    "year": 1976,
+    "public_domain": false
+  },
+  {
+    "title": "Toward a Psychology of Being",
+    "author": "Abraham H. Maslow",
+    "year": 1962,
+    "public_domain": false
+  },
+  {
+    "title": "On Becoming a Person",
+    "author": "Carl R. Rogers",
+    "year": 1961,
+    "public_domain": false
+  },
+  {
+    "title": "The Road Less Traveled",
+    "author": "M. Scott Peck",
+    "year": 1978,
+    "public_domain": false
+  },
+  {
+    "title": "Games People Play",
+    "author": "Eric Berne",
+    "year": 1964,
+    "public_domain": false
+  },
+  {
+    "title": "Attached",
+    "author": "Amir Levine",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "The 5 Love Languages",
+    "author": "Gary Chapman",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "Nonviolent Communication",
+    "author": "Marshall B. Rosenberg",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "Crucial Conversations",
+    "author": "Kerry Patterson",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Difficult Conversations",
+    "author": "Douglas Stone",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "Thanks for the Feedback",
+    "author": "Douglas Stone",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Getting to Yes",
+    "author": "Roger Fisher",
+    "year": 1981,
+    "public_domain": false
+  },
+  {
+    "title": "Pre-Suasion",
+    "author": "Robert B. Cialdini",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Made to Stick",
+    "author": "Chip Heath",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Switch",
+    "author": "Chip Heath",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Decisive",
+    "author": "Chip Heath",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Power of Moments",
+    "author": "Chip Heath",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Contagious",
+    "author": "Jonah Berger",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Catalyst",
+    "author": "Jonah Berger",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Talk Like TED",
+    "author": "Carmine Gallo",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Supercommunicators",
+    "author": "Charles Duhigg",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "Smarter Faster Better",
+    "author": "Charles Duhigg",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "How to Talk So Kids Will Listen & Listen So Kids Will Talk",
+    "author": "Adele Faber",
+    "year": 1980,
+    "public_domain": false
+  },
+  {
+    "title": "Captivate",
+    "author": "Vanessa Van Edwards",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "The Charisma Myth",
+    "author": "Olivia Fox Cabane",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "How to Talk to Anyone",
+    "author": "Leil Lowndes",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "Just Listen",
+    "author": "Mark Goulston",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Like Switch",
+    "author": "Jack Schafer",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "What Every Body Is Saying",
+    "author": "Joe Navarro",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "Give and Take",
+    "author": "Adam Grant",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Originals",
+    "author": "Adam Grant",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Think Again",
+    "author": "Adam Grant",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Hidden Potential",
+    "author": "Adam Grant",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "Option B",
+    "author": "Sheryl Sandberg",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Lean In",
+    "author": "Sheryl Sandberg",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Becoming",
+    "author": "Michelle Obama",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Long Walk to Freedom",
+    "author": "Nelson Mandela",
+    "year": 1994,
+    "public_domain": false
+  },
+  {
+    "title": "The Story of My Experiments with Truth",
+    "author": "Mahatma Gandhi",
+    "year": 1927,
+    "public_domain": true
+  },
+  {
+    "title": "Wings of Fire",
+    "author": "A. P. J. Abdul Kalam",
+    "year": 1999,
+    "public_domain": false
+  },
+  {
+    "title": "Autobiography of a Yogi",
+    "author": "Paramahansa Yogananda",
+    "year": 1946,
+    "public_domain": false
+  },
+  {
+    "title": "The Diary of a Young Girl",
+    "author": "Anne Frank",
+    "year": 1947,
+    "public_domain": false
+  },
+  {
+    "title": "Leonardo da Vinci",
+    "author": "Walter Isaacson",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Einstein",
+    "author": "Walter Isaacson",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Benjamin Franklin: An American Life",
+    "author": "Walter Isaacson",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "The Innovators",
+    "author": "Walter Isaacson",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Code Breaker",
+    "author": "Walter Isaacson",
+    "year": 2021,
+    "public_domain": false
+  },
+  {
+    "title": "Alexander Hamilton",
+    "author": "Ron Chernow",
+    "year": 2004,
+    "public_domain": false
+  },
+  {
+    "title": "Titan",
+    "author": "Ron Chernow",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "Washington: A Life",
+    "author": "Ron Chernow",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Grant",
+    "author": "Ron Chernow",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Team of Rivals",
+    "author": "Doris Kearns Goodwin",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Leadership: In Turbulent Times",
+    "author": "Doris Kearns Goodwin",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "The Power Broker",
+    "author": "Robert A. Caro",
+    "year": 1974,
+    "public_domain": false
+  },
+  {
+    "title": "The Path to Power",
+    "author": "Robert A. Caro",
+    "year": 1982,
+    "public_domain": false
+  },
+  {
+    "title": "Churchill: Walking with Destiny",
+    "author": "Andrew Roberts",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Napoleon: A Life",
+    "author": "Andrew Roberts",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Last Lion",
+    "author": "William Manchester",
+    "year": 1983,
+    "public_domain": false
+  },
+  {
+    "title": "Truman",
+    "author": "David McCullough",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "John Adams",
+    "author": "David McCullough",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Wright Brothers",
+    "author": "David McCullough",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "1776",
+    "author": "David McCullough",
+    "year": 2005,
+    "public_domain": false
+  },
+  {
+    "title": "Theodore Rex",
+    "author": "Edmund Morris",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Rise of Theodore Roosevelt",
+    "author": "Edmund Morris",
+    "year": 1979,
+    "public_domain": false
+  },
+  {
+    "title": "Elon Musk: Tesla, SpaceX, and the Quest for a Fantastic Future",
+    "author": "Ashlee Vance",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "The Everything Store",
+    "author": "Brad Stone",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Invent and Wander",
+    "author": "Jeff Bezos",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Made in America",
+    "author": "Sam Walton",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "Grinding It Out",
+    "author": "Ray Kroc",
+    "year": 1977,
+    "public_domain": false
+  },
+  {
+    "title": "Losing My Virginity",
+    "author": "Richard Branson",
+    "year": 1998,
+    "public_domain": false
+  },
+  {
+    "title": "Pour Your Heart Into It",
+    "author": "Howard Schultz",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The Ride of a Lifetime",
+    "author": "Robert Iger",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "Creativity, Inc.",
+    "author": "Ed Catmull",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Total Recall",
+    "author": "Arnold Schwarzenegger",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Be Useful",
+    "author": "Arnold Schwarzenegger",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "Greenlights",
+    "author": "Matthew McConaughey",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Open",
+    "author": "Andre Agassi",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "The Mamba Mentality",
+    "author": "Kobe Bryant",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Relentless",
+    "author": "Tim S. Grover",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Eleven Rings",
+    "author": "Phil Jackson",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Legacy",
+    "author": "James Kerr",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Inner Game of Tennis",
+    "author": "W. Timothy Gallwey",
+    "year": 1974,
+    "public_domain": false
+  },
+  {
+    "title": "Mind Gym",
+    "author": "Gary Mack",
+    "year": 2001,
+    "public_domain": false
+  },
+  {
+    "title": "The Champion's Mind",
+    "author": "Jim Afremow",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "Endure",
+    "author": "Alex Hutchinson",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "Into Thin Air",
+    "author": "Jon Krakauer",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "Endurance",
+    "author": "Alfred Lansing",
+    "year": 1959,
+    "public_domain": false
+  },
+  {
+    "title": "Unbroken",
+    "author": "Laura Hillenbrand",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Educated",
+    "author": "Tara Westover",
+    "year": 2018,
+    "public_domain": false
+  },
+  {
+    "title": "When Breath Becomes Air",
+    "author": "Paul Kalanithi",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Tuesdays with Morrie",
+    "author": "Mitch Albom",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "The Last Lecture",
+    "author": "Randy Pausch",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "Being Mortal",
+    "author": "Atul Gawande",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "The Checklist Manifesto",
+    "author": "Atul Gawande",
+    "year": 2009,
+    "public_domain": false
+  },
+  {
+    "title": "Better",
+    "author": "Atul Gawande",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "The Top Five Regrets of the Dying",
+    "author": "Bronnie Ware",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Siddhartha",
+    "author": "Hermann Hesse",
+    "year": 1922,
+    "public_domain": true
+  },
+  {
+    "title": "Steppenwolf",
+    "author": "Hermann Hesse",
+    "year": 1927,
+    "public_domain": true
+  },
+  {
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupery",
+    "year": 1943,
+    "public_domain": false
+  },
+  {
+    "title": "Jonathan Livingston Seagull",
+    "author": "Richard Bach",
+    "year": 1970,
+    "public_domain": false
+  },
+  {
+    "title": "Illusions",
+    "author": "Richard Bach",
+    "year": 1977,
+    "public_domain": false
+  },
+  {
+    "title": "The Prophet",
+    "author": "Kahlil Gibran",
+    "year": 1923,
+    "public_domain": true
+  },
+  {
+    "title": "The Stranger",
+    "author": "Albert Camus",
+    "year": 1942,
+    "public_domain": false
+  },
+  {
+    "title": "The Myth of Sisyphus",
+    "author": "Albert Camus",
+    "year": 1942,
+    "public_domain": false
+  },
+  {
+    "title": "The Plague",
+    "author": "Albert Camus",
+    "year": 1947,
+    "public_domain": false
+  },
+  {
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "year": 1866,
+    "public_domain": true
+  },
+  {
+    "title": "The Brothers Karamazov",
+    "author": "Fyodor Dostoevsky",
+    "year": 1880,
+    "public_domain": true
+  },
+  {
+    "title": "Notes from Underground",
+    "author": "Fyodor Dostoevsky",
+    "year": 1864,
+    "public_domain": true
+  },
+  {
+    "title": "The Death of Ivan Ilyich",
+    "author": "Leo Tolstoy",
+    "year": 1886,
+    "public_domain": true
+  },
+  {
+    "title": "War and Peace",
+    "author": "Leo Tolstoy",
+    "year": 1869,
+    "public_domain": true
+  },
+  {
+    "title": "Anna Karenina",
+    "author": "Leo Tolstoy",
+    "year": 1878,
+    "public_domain": true
+  },
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949,
+    "public_domain": false
+  },
+  {
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "year": 1945,
+    "public_domain": false
+  },
+  {
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "year": 1932,
+    "public_domain": false
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "year": 1960,
+    "public_domain": false
+  },
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925,
+    "public_domain": true
+  },
+  {
+    "title": "Of Mice and Men",
+    "author": "John Steinbeck",
+    "year": 1937,
+    "public_domain": false
+  },
+  {
+    "title": "East of Eden",
+    "author": "John Steinbeck",
+    "year": 1952,
+    "public_domain": false
+  },
+  {
+    "title": "The Old Man and the Sea",
+    "author": "Ernest Hemingway",
+    "year": 1952,
+    "public_domain": false
+  },
+  {
+    "title": "Atlas Shrugged",
+    "author": "Ayn Rand",
+    "year": 1957,
+    "public_domain": false
+  },
+  {
+    "title": "The Fountainhead",
+    "author": "Ayn Rand",
+    "year": 1943,
+    "public_domain": false
+  },
+  {
+    "title": "Lord of the Flies",
+    "author": "William Golding",
+    "year": 1954,
+    "public_domain": false
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "year": 1844,
+    "public_domain": true
+  },
+  {
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes",
+    "year": 1605,
+    "public_domain": true
+  },
+  {
+    "title": "Les Miserables",
+    "author": "Victor Hugo",
+    "year": 1862,
+    "public_domain": true
+  },
+  {
+    "title": "Robinson Crusoe",
+    "author": "Daniel Defoe",
+    "year": 1719,
+    "public_domain": true
+  },
+  {
+    "title": "The Odyssey",
+    "author": "Homer",
+    "year": -700,
+    "public_domain": true
+  },
+  {
+    "title": "The Iliad",
+    "author": "Homer",
+    "year": -750,
+    "public_domain": true
+  },
+  {
+    "title": "Hamlet",
+    "author": "William Shakespeare",
+    "year": 1603,
+    "public_domain": true
+  },
+  {
+    "title": "Candide",
+    "author": "Voltaire",
+    "year": 1759,
+    "public_domain": true
+  },
+  {
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "year": 1818,
+    "public_domain": true
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "year": 1813,
+    "public_domain": true
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "public_domain": false
+  },
+  {
+    "title": "Ender's Game",
+    "author": "Orson Scott Card",
+    "year": 1985,
+    "public_domain": false
+  },
+  {
+    "title": "Stoner",
+    "author": "John Williams",
+    "year": 1965,
+    "public_domain": false
+  },
+  {
+    "title": "Flowers for Algernon",
+    "author": "Daniel Keyes",
+    "year": 1966,
+    "public_domain": false
+  },
+  {
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "year": 2006,
+    "public_domain": false
+  },
+  {
+    "title": "A Christmas Carol",
+    "author": "Charles Dickens",
+    "year": 1843,
+    "public_domain": true
+  },
+  {
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "year": 1861,
+    "public_domain": true
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "year": 1890,
+    "public_domain": true
+  },
+  {
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "year": 1953,
+    "public_domain": false
+  },
+  {
+    "title": "Sophie's World",
+    "author": "Jostein Gaarder",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "Zen and the Art of Motorcycle Maintenance",
+    "author": "Robert M. Pirsig",
+    "year": 1974,
+    "public_domain": false
+  },
+  {
+    "title": "The Story of Philosophy",
+    "author": "Will Durant",
+    "year": 1926,
+    "public_domain": true
+  },
+  {
+    "title": "The Lessons of History",
+    "author": "Will Durant",
+    "year": 1968,
+    "public_domain": false
+  },
+  {
+    "title": "The Consolations of Philosophy",
+    "author": "Alain de Botton",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "Status Anxiety",
+    "author": "Alain de Botton",
+    "year": 2004,
+    "public_domain": false
+  },
+  {
+    "title": "The Conquest of Happiness",
+    "author": "Bertrand Russell",
+    "year": 1930,
+    "public_domain": false
+  },
+  {
+    "title": "A History of Western Philosophy",
+    "author": "Bertrand Russell",
+    "year": 1945,
+    "public_domain": false
+  },
+  {
+    "title": "The Problems of Philosophy",
+    "author": "Bertrand Russell",
+    "year": 1912,
+    "public_domain": true
+  },
+  {
+    "title": "On the Shortness of Life",
+    "author": "Seneca",
+    "year": 49,
+    "public_domain": true
+  },
+  {
+    "title": "The Consolation of Philosophy",
+    "author": "Boethius",
+    "year": 524,
+    "public_domain": true
+  },
+  {
+    "title": "Essays",
+    "author": "Michel de Montaigne",
+    "year": 1580,
+    "public_domain": true
+  },
+  {
+    "title": "Pensees",
+    "author": "Blaise Pascal",
+    "year": 1670,
+    "public_domain": true
+  },
+  {
+    "title": "The Art of Worldly Wisdom",
+    "author": "Baltasar Gracian",
+    "year": 1647,
+    "public_domain": true
+  },
+  {
+    "title": "Ethics",
+    "author": "Baruch Spinoza",
+    "year": 1677,
+    "public_domain": true
+  },
+  {
+    "title": "Critique of Pure Reason",
+    "author": "Immanuel Kant",
+    "year": 1781,
+    "public_domain": true
+  },
+  {
+    "title": "The Social Contract",
+    "author": "Jean-Jacques Rousseau",
+    "year": 1762,
+    "public_domain": true
+  },
+  {
+    "title": "On Liberty",
+    "author": "John Stuart Mill",
+    "year": 1859,
+    "public_domain": true
+  },
+  {
+    "title": "Utilitarianism",
+    "author": "John Stuart Mill",
+    "year": 1863,
+    "public_domain": true
+  },
+  {
+    "title": "Leviathan",
+    "author": "Thomas Hobbes",
+    "year": 1651,
+    "public_domain": true
+  },
+  {
+    "title": "The Analects",
+    "author": "Confucius",
+    "year": -475,
+    "public_domain": true
+  },
+  {
+    "title": "Zhuangzi",
+    "author": "Zhuangzi",
+    "year": -300,
+    "public_domain": true
+  },
+  {
+    "title": "The Book of Five Rings",
+    "author": "Miyamoto Musashi",
+    "year": 1645,
+    "public_domain": true
+  },
+  {
+    "title": "Hagakure",
+    "author": "Yamamoto Tsunetomo",
+    "year": 1716,
+    "public_domain": true
+  },
+  {
+    "title": "The Way of the Superior Man",
+    "author": "David Deida",
+    "year": 1997,
+    "public_domain": false
+  },
+  {
+    "title": "Siddhartha's Brain",
+    "author": "James Kingsland",
+    "year": 2016,
+    "public_domain": false
+  },
+  {
+    "title": "Wherever You Go, There You Are",
+    "author": "Jon Kabat-Zinn",
+    "year": 1994,
+    "public_domain": false
+  },
+  {
+    "title": "Full Catastrophe Living",
+    "author": "Jon Kabat-Zinn",
+    "year": 1990,
+    "public_domain": false
+  },
+  {
+    "title": "The Miracle of Mindfulness",
+    "author": "Thich Nhat Hanh",
+    "year": 1975,
+    "public_domain": false
+  },
+  {
+    "title": "Peace Is Every Step",
+    "author": "Thich Nhat Hanh",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "10% Happier",
+    "author": "Dan Harris",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Waking Up",
+    "author": "Sam Harris",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Radical Acceptance",
+    "author": "Tara Brach",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "Mindfulness in Plain English",
+    "author": "Bhante Henepola Gunaratana",
+    "year": 1991,
+    "public_domain": false
+  },
+  {
+    "title": "When Things Fall Apart",
+    "author": "Pema Chodron",
+    "year": 1996,
+    "public_domain": false
+  },
+  {
+    "title": "Search Inside Yourself",
+    "author": "Chade-Meng Tan",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Loving What Is",
+    "author": "Byron Katie",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "A Guide to the Good Life",
+    "author": "William B. Irvine",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "How to Think Like a Roman Emperor",
+    "author": "Donald Robertson",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "The Inner Citadel",
+    "author": "Pierre Hadot",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "Stoicism and the Art of Happiness",
+    "author": "Donald Robertson",
+    "year": 2013,
+    "public_domain": false
+  },
+  {
+    "title": "The Art of Living",
+    "author": "Epictetus",
+    "year": 1995,
+    "public_domain": false
+  },
+  {
+    "title": "Lives of the Stoics",
+    "author": "Ryan Holiday",
+    "year": 2020,
+    "public_domain": false
+  },
+  {
+    "title": "Right Thing, Right Now",
+    "author": "Ryan Holiday",
+    "year": 2024,
+    "public_domain": false
+  },
+  {
+    "title": "Trust Me, I'm Lying",
+    "author": "Ryan Holiday",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Perennial Seller",
+    "author": "Ryan Holiday",
+    "year": 2017,
+    "public_domain": false
+  },
+  {
+    "title": "Show Your Work!",
+    "author": "Austin Kleon",
+    "year": 2014,
+    "public_domain": false
+  },
+  {
+    "title": "Steal Like an Artist",
+    "author": "Austin Kleon",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Keep Going",
+    "author": "Austin Kleon",
+    "year": 2019,
+    "public_domain": false
+  },
+  {
+    "title": "The War of Art",
+    "author": "Steven Pressfield",
+    "year": 2002,
+    "public_domain": false
+  },
+  {
+    "title": "Turning Pro",
+    "author": "Steven Pressfield",
+    "year": 2012,
+    "public_domain": false
+  },
+  {
+    "title": "Do the Work",
+    "author": "Steven Pressfield",
+    "year": 2011,
+    "public_domain": false
+  },
+  {
+    "title": "Big Magic",
+    "author": "Elizabeth Gilbert",
+    "year": 2015,
+    "public_domain": false
+  },
+  {
+    "title": "The Artist's Way",
+    "author": "Julia Cameron",
+    "year": 1992,
+    "public_domain": false
+  },
+  {
+    "title": "The Creative Act",
+    "author": "Rick Rubin",
+    "year": 2023,
+    "public_domain": false
+  },
+  {
+    "title": "Bird by Bird",
+    "author": "Anne Lamott",
+    "year": 1994,
+    "public_domain": false
+  },
+  {
+    "title": "On Writing",
+    "author": "Stephen King",
+    "year": 2000,
+    "public_domain": false
+  },
+  {
+    "title": "Purple Cow",
+    "author": "Seth Godin",
+    "year": 2003,
+    "public_domain": false
+  },
+  {
+    "title": "The Dip",
+    "author": "Seth Godin",
+    "year": 2007,
+    "public_domain": false
+  },
+  {
+    "title": "Linchpin",
+    "author": "Seth Godin",
+    "year": 2010,
+    "public_domain": false
+  },
+  {
+    "title": "Tribes",
+    "author": "Seth Godin",
+    "year": 2008,
+    "public_domain": false
+  },
+  {
+    "title": "This Is Marketing",
+    "author": "Seth Godin",
+    "year": 2018,
+    "public_domain": false
+  }
+]
