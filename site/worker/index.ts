@@ -91,22 +91,39 @@ api.post('/api/sync/hardcover', async (c) => json(await syncHardcover(c.env, liv
 api.post('/api/sync/openlibrary', async (c) => json(await syncOpenLibrary(c.env, liveDeps())));
 
 api.post('/api/books', async (c) => {
-  const b = (await c.req.json().catch(() => ({}))) as { title?: string; authors?: string; isbn13?: string; ol_key?: string; cover_id?: number; pages?: number; shelf?: string };
-  if (!b.title) return json({ error: 'title required' }, 400);
-  const row = await c.env.DB.prepare('INSERT INTO books (title, authors, isbn13, ol_key, cover_id, pages) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
-    .bind(b.title, b.authors ?? '', b.isbn13 ?? null, b.ol_key ?? null, b.cover_id ?? null, b.pages ?? null).first<{ id: number }>();
+  const b = await c.req.json().catch(() => null) as Record<string, unknown> | null;
+  if (!b || Array.isArray(b) || typeof b !== 'object') return json({ error: 'book must be an object' }, 400);
+  if (typeof b.title !== 'string' || !b.title.trim()) return json({ error: 'title required' }, 400);
+  for (const field of ['authors', 'isbn13', 'ol_key']) {
+    if (b[field] != null && typeof b[field] !== 'string') return json({ error: `${field} must be a string` }, 400);
+  }
+  for (const field of ['cover_id', 'pages']) {
+    if (b[field] != null && (typeof b[field] !== 'number' || !Number.isSafeInteger(b[field]) || (b[field] as number) < 0)) {
+      return json({ error: `${field} must be a nonnegative integer` }, 400);
+    }
+  }
+  if (b.shelf !== undefined && !isShelf(b.shelf)) return json({ error: 'shelf must be want_to_read, reading or read' }, 400);
   const shelf: Shelf = isShelf(b.shelf) ? b.shelf : 'want_to_read';
-  const deps = liveDeps();
-  const book: BookRow = { id: row!.id, hardcover_id: null, hc_user_book_id: null, shelf: null, started_at: null, finished_at: null };
-  await setShelf(c.env, book, shelf, deps.now());
-  await pushOwnerChange(c.env, deps, book, null, shelf);
-  return json({ id: row!.id }, 201);
+  const now = liveDeps().now();
+  const s = moveToShelf(null, shelf, now);
+  // A new book has no remote link: its book, shelf and local log form one D1 transaction.
+  // shelves.book_id is its INTEGER PRIMARY KEY, so the shelf insert preserves the new book id.
+  const [insert] = await c.env.DB.batch([
+    c.env.DB.prepare('INSERT INTO books (title, authors, isbn13, ol_key, cover_id, pages) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind(b.title.trim(), b.authors ?? '', b.isbn13 ?? null, b.ol_key ?? null, b.cover_id ?? null, b.pages ?? null),
+    c.env.DB.prepare('INSERT INTO shelves (book_id, shelf, started_at, finished_at, updated_at) VALUES (last_insert_rowid(), ?, ?, ?, ?)')
+      .bind(s.shelf, s.started_at, s.finished_at, now),
+    c.env.DB.prepare("INSERT INTO sync_log (source, status, book_id, old_shelf, new_shelf, ran_at) VALUES ('site', 'ok', last_insert_rowid(), NULL, ?, ?)")
+      .bind(shelf, now),
+  ]);
+  return json({ id: insert.meta.last_row_id }, 201);
 });
 
 // Owner moves a book between shelves. The site is the source of truth; linked books are written to Hardcover too.
 api.put('/api/books/:id{[0-9]+}/shelf', async (c) => {
-  const b = (await c.req.json().catch(() => ({}))) as { shelf?: unknown; rating?: number };
-  if (!isShelf(b.shelf)) return json({ error: 'shelf must be want_to_read, reading or read' }, 400);
+  const b = await c.req.json().catch(() => null) as { shelf?: unknown; rating?: number } | null;
+  if (!b || typeof b !== 'object' || Array.isArray(b) || !isShelf(b.shelf)) return json({ error: 'shelf must be want_to_read, reading or read' }, 400);
+  if (b.rating != null && (typeof b.rating !== 'number' || !Number.isFinite(b.rating))) return json({ error: 'rating must be a finite number' }, 400);
   const book = await c.env.DB.prepare(
     'SELECT b.id, b.hardcover_id, b.hc_user_book_id, s.shelf, s.started_at, s.finished_at FROM books b LEFT JOIN shelves s ON s.book_id = b.id WHERE b.id = ?',
   ).bind(Number(c.req.param('id'))).first<BookRow>();

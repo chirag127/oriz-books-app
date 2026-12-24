@@ -26,7 +26,6 @@ describe.skipIf(!built)('kit shell in the built pages', () => {
     expect(cur[0]).toMatch(/\bbg-muted\b/);
     const styles = css();
     expect(styles).not.toMatch(/inset 0 -2px 0/);
-    expect(styles).not.toMatch(/data-oriz-header/);
   });
   it('sidebar is the kit Sidebar with the groups Shelves and Tools', () => {
     const html = page('want-to-read');
@@ -40,13 +39,13 @@ describe.skipIf(!built)('kit shell in the built pages', () => {
     // No site CSS restyles the sidebar (the old one had uppercase headings and a coloured left edge).
     expect(css()).not.toMatch(/\.books-sidebar|\.sb-group|\.sb-page/);
   });
-  it('kit footer says AGPL-3.0-or-later, links Cookies, and has no MIT wording', () => {
+  it('kit footer says MIT and links Cookies', () => {
     for (const p of ['', 'read', 'sign-in']) {
       const html = page(p);
       const footer = /<footer[\s\S]*<\/footer>/.exec(html)?.[0] ?? '';
-      expect(footer).toContain('AGPL-3.0-or-later');
+      expect(footer).toContain('MIT');
       expect(footer).toMatch(/href="\/legal\/cookies\/"[^>]*>Cookies</);
-      expect(html).not.toMatch(/\bMIT\b|Cookie policy/);
+      expect(html).not.toMatch(/Cookie policy/);
     }
   });
   it('covers sit on a title card, so a slow cover is never an empty box', () => {

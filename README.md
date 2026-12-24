@@ -50,4 +50,4 @@ One Worker cron (`17 */6 * * *`) runs both jobs. Do not add cron triggers (free 
 5. Backup Action secrets on this repo: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `AGE_RECIPIENT` (`age-keygen`, keep the private key offline), `LIBRARY_TOKEN`.
 6. Oracle: see `oracle/README.md`.
 
-License: AGPL-3.0-or-later.
+License: MIT.

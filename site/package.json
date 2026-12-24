@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "ORIZ Books: a single-user book tracker for oriz.in/books/.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=24"
